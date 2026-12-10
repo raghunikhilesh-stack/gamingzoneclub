@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#6d28d9">
+<title>Brain Quest – Free quiz game for kids</title>
+<meta name="description" content="A fun general knowledge quiz for kids: animals, science, India, world and space. 75 questions, 50:50 lifeline and stars. Free, no download.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:ui-rounded,'Baloo 2','Nunito','Trebuchet MS',system-ui,sans-serif;color:#fff;background:radial-gradient(800px 600px at 80% -5%,#ec4899 0,#6d28d9 50%,#2e1065 100%) fixed;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app{height:100%;max-width:520px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px}
+.top{display:flex;align-items:center;gap:8px;font-weight:900}.sp{flex:1}
+.chip{background:#ffffff26;border-radius:14px;padding:7px 12px;font-size:14px;border:1px solid #ffffff22}
+.bar{height:10px;border-radius:8px;background:#0004;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff9f1a);border-radius:8px;transition:width .4s}
+.qc{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:6px}
+.cat{font-size:13px;font-weight:900;letter-spacing:.12em;background:#ffffff26;border-radius:20px;padding:5px 14px}
+.q{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.2;text-shadow:0 3px 0 #0004}
+.em{font-size:64px;filter:drop-shadow(0 6px 6px #0004)}
+.opts{display:grid;gap:10px}
+.opt{border:0;border-radius:18px;padding:16px 12px;font:900 19px inherit;font-family:inherit;color:#2b1065;background:linear-gradient(#fff,#ece3ff);box-shadow:0 6px 0 #a78bfa;cursor:pointer;text-align:center;transition:transform .1s}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #a78bfa}.opt.ok{background:linear-gradient(#bbf7d0,#4ade80);box-shadow:0 6px 0 #15803d;animation:pop .5s}.opt.no{background:linear-gradient(#fecaca,#f87171);box-shadow:0 6px 0 #991b1b;animation:sh .4s}.opt.gone{opacity:.15;pointer-events:none}.opt.dis{pointer-events:none}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.row{display:flex;gap:8px;justify-content:center}.sm{border:0;border-radius:16px;background:#ffffff2e;color:#fff;font:900 14px inherit;font-family:inherit;padding:10px 14px;border:1px solid #ffffff22}.sm:disabled{opacity:.35}
+.fb{min-height:26px;text-align:center;font-weight:900;font-size:17px}
+.ov{position:fixed;inset:0;background:#1a0a3fdd;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:30;padding:18px;overflow:auto}.ov.on{display:flex}
+.card{background:linear-gradient(160deg,#7c3aed,#4c1d95);border:1px solid #ffffff2a;border-radius:28px;padding:22px;max-width:390px;width:100%;text-align:center;box-shadow:0 20px 50px #000a}
+.card h1{margin:0 0 4px;font-size:38px;line-height:1}.card h1 span{color:#ffd23f}.card p{margin:8px 0 12px;font-weight:800;opacity:.85}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cats button,.go{border:0;border-radius:18px;padding:14px 6px;font:900 17px inherit;font-family:inherit;color:#fff;box-shadow:0 5px 0 #0004;cursor:pointer}.cats button span{display:block;font-size:28px}
+.c0{background:#ef4444}.c1{background:#0ea5e9}.c2{background:#f59e0b}.c3{background:#10b981}.c4{background:#6366f1}.c5{background:#ec4899;grid-column:1/3}
+.go{display:block;width:100%;margin-top:10px;background:linear-gradient(#ffe66d,#ffb703);color:#2b1b00;box-shadow:0 5px 0 #b37400}.go.alt{background:#ffffff22;color:#fff;box-shadow:none;font-size:15px}
+.stars{font-size:40px;letter-spacing:6px}
+/*GZC_VIS*/
+body::before{content:'⭐   ✨   🪐   🌍   🦁   🔬   ⭐   🚀';position:fixed;left:0;right:0;top:0;white-space:nowrap;font-size:34px;opacity:.16;letter-spacing:18px;animation:drift 30s linear infinite;pointer-events:none}
+body::after{content:'🐘   🇮🇳   ⭐   🌙   🐯   ✨   🌍';position:fixed;left:0;right:0;bottom:30%;white-space:nowrap;font-size:42px;opacity:.12;letter-spacing:26px;animation:drift 44s linear infinite reverse;pointer-events:none}
+@keyframes drift{from{transform:translateX(-35%)}to{transform:translateX(0)}}
+#app{position:relative;z-index:1}
+.qc{background:linear-gradient(160deg,#ffffff2e,#ffffff0f);border:1px solid #ffffff33;border-radius:30px;box-shadow:0 14px 30px #0005,inset 0 1px 0 #fff4;backdrop-filter:blur(6px)}
+.em{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) scale(1.05)}}
+.opts{counter-reset:o}.opt{counter-increment:o;position:relative;padding-left:54px;text-align:left}.opt::before{content:counter(o,upper-alpha);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(#a78bfa,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 0 #4c1d95}
+.opt.ok::before{background:linear-gradient(#4ade80,#15803d);box-shadow:0 3px 0 #14532d}.opt.no::before{background:linear-gradient(#f87171,#991b1b);box-shadow:0 3px 0 #450a0a}
+.bar i{box-shadow:0 0 12px #ffd23f}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><div class="chip">🏆 <span id="sc">0</span></div><div class="chip">🔥 <span id="sk">0</span></div><div class="sp"></div><div class="chip" id="bRead">🔊</div><div class="chip" id="bVo">🗣</div><div class="chip" id="bMenu">☰</div></div>
+ <div class="bar"><i id="pg"></i></div>
+ <div class="qc"><div class="cat" id="cat"></div><div class="em" id="em"></div><div class="q" id="q"></div></div>
+ <div class="fb" id="fb"></div>
+ <div class="opts" id="opts"></div>
+ <div class="row"><button class="sm" id="b50">✂️ 50:50 (1)</button><button class="sm" id="bSkip">⏭ Skip (1)</button></div>
+</div>
+<div class="ov on" id="ovMenu"><div class="card"><h1>Brain <span>Quest</span></h1><p>Pick a topic and test your brain!</p><div class="cats" id="cats"></div></div></div>
+<div class="ov" id="ovEnd"><div class="card"><h1 id="eT">Well done!</h1><div class="stars" id="eS"></div><p id="eP"></p><button class="go" id="bAgain">▶ Play again</button><button class="go alt" id="bShare">💬 Challenge friends</button><button class="go alt" id="bHome">Pick another topic</button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CATS=[['🐾','Animals','🐘'],['🔬','Science','🔬'],['🇮🇳','India','🕌'],['🌍','World','🌍'],['🚀','Space','🪐']];
+var DB=[
+[['Which is the largest animal on Earth?','Blue whale','Elephant','Giraffe','Shark'],['How many legs does a spider have?','8','6','10','4'],['Which of these birds cannot fly?','Penguin','Eagle','Parrot','Crow'],['A baby kangaroo is called a…?','Joey','Cub','Calf','Kid'],['Which animal is called the "Ship of the Desert"?','Camel','Horse','Donkey','Lion'],['Which is the fastest land animal?','Cheetah','Lion','Horse','Leopard'],['What do pandas mostly eat?','Bamboo','Fish','Honey','Grass'],['Which animal has a long trunk?','Elephant','Rhino','Hippo','Bear'],['Honey is made by…?','Bees','Ants','Butterflies','Beetles'],['Which animal is the national animal of India?','Tiger','Lion','Elephant','Leopard'],['How many hearts does an octopus have?','3','1','2','4'],['Which animal sleeps hanging upside down?','Bat','Monkey','Owl','Squirrel'],['A group of lions is called a…?','Pride','Herd','Pack','Flock'],['Which sea animal has eight arms?','Octopus','Starfish','Dolphin','Crab'],['Which is the only mammal that can truly fly?','Bat','Eagle','Owl','Squirrel']],
+[['What do plants need to make their food?','Sunlight','Moonlight','Sand','Plastic'],['At what temperature does water freeze?','0°C','10°C','50°C','100°C'],['How many colours are in a rainbow?','7','5','6','8'],['Which gas do we breathe in to live?','Oxygen','Helium','Smoke','Hydrogen'],['What is H₂O?','Water','Salt','Air','Milk'],['Which organ pumps blood around the body?','Heart','Lungs','Brain','Stomach'],['How many bones does an adult human have?','206','106','306','56'],['What is the hardest natural material?','Diamond','Gold','Iron','Wood'],['Which force pulls things down to the ground?','Gravity','Magnetism','Friction','Wind'],['Sound cannot travel through…?','Empty space','Water','Air','Metal'],['What do bees collect from flowers?','Nectar','Water','Seeds','Leaves'],['Which part of a plant holds it in the soil?','Roots','Leaves','Flowers','Fruits'],['At what temperature does water boil?','100°C','50°C','0°C','200°C'],['Which of these makes its own light?','The Sun','The Moon','A mirror','A book'],['Which metal is liquid at room temperature?','Mercury','Iron','Copper','Silver']],
+[['What is the capital of India?','New Delhi','Mumbai','Kolkata','Chennai'],['What is the national bird of India?','Peacock','Parrot','Sparrow','Eagle'],['Who is called the Father of the Nation?','Mahatma Gandhi','Jawaharlal Nehru','Subhas Bose','Sardar Patel'],['How many main colours are in the Indian flag?','3','2','4','5'],['In which city is the Taj Mahal?','Agra','Delhi','Jaipur','Lucknow'],['What is the national flower of India?','Lotus','Rose','Marigold','Jasmine'],['Which is the longest river flowing through India?','Ganga','Yamuna','Godavari','Narmada'],['When is Independence Day in India?','15 August','26 January','2 October','14 November'],['When is Republic Day in India?','26 January','15 August','2 October','1 May'],['Which is the highest mountain peak in India?','Kanchenjunga','Mount Everest','Nanda Devi','K2'],['Which state is famous for its backwaters?','Kerala','Punjab','Bihar','Assam'],['Which festival is called the festival of lights?','Diwali','Holi','Eid','Pongal'],['The Gateway of India is in which city?','Mumbai','Delhi','Chennai','Goa'],['What is the currency of India?','Rupee','Dollar','Taka','Yen'],['What is the name of India\'s space agency?','ISRO','NASA','ESA','JAXA']],
+[['Which is the biggest ocean?','Pacific','Atlantic','Indian','Arctic'],['How many continents are there?','7','5','6','8'],['What is the capital of France?','Paris','London','Rome','Berlin'],['Which is the tallest building in the world?','Burj Khalifa','Eiffel Tower','Big Ben','Statue of Liberty'],['Which is the largest country by area?','Russia','China','India','USA'],['In which country are the Pyramids of Giza?','Egypt','Mexico','India','Peru'],['The Statue of Liberty is in which country?','USA','France','UK','Canada'],['Kangaroos are found in which country?','Australia','Brazil','China','Canada'],['What is the capital of Japan?','Tokyo','Beijing','Seoul','Bangkok'],['The Great Wall is in which country?','China','India','Japan','Egypt'],['Which is the smallest continent?','Australia','Europe','Antarctica','Africa'],['The Colosseum is in which city?','Rome','Athens','Cairo','Paris'],['Which is the largest hot desert?','Sahara','Thar','Gobi','Kalahari'],['Which country is shaped like a boot?','Italy','Spain','Greece','Japan'],['Which is the coldest continent?','Antarctica','Asia','Europe','Africa']],
+[['Which star is closest to Earth?','The Sun','Sirius','Polaris','Mars'],['How many planets are in our solar system?','8','9','7','10'],['Which planet is called the Red Planet?','Mars','Venus','Jupiter','Saturn'],['Which is the largest planet?','Jupiter','Saturn','Earth','Neptune'],['Who was the first person on the Moon?','Neil Armstrong','Yuri Gagarin','Rakesh Sharma','Kalpana Chawla'],['Who was the first Indian in space?','Rakesh Sharma','Kalpana Chawla','Sunita Williams','APJ Abdul Kalam'],['Which planet is famous for its rings?','Saturn','Mars','Mercury','Venus'],['How long does Earth take to go round the Sun?','1 year','1 month','1 day','10 years'],['What is the Moon?','Earth\'s natural satellite','A star','A planet','A comet'],['Chandrayaan-3 landed near which part of the Moon?','South pole','North pole','Equator','Far side'],['Which is the hottest planet?','Venus','Mercury','Mars','Jupiter'],['Which galaxy is our Earth in?','Milky Way','Andromeda','Whirlpool','Sombrero'],['Which planet is closest to the Sun?','Mercury','Venus','Earth','Mars'],['Day and night happen because Earth…?','Spins on its axis','Goes round the Sun','Is tilted','Is blocked by Moon'],['What vehicle carries astronauts into space?','Rocket','Boat','Kite','Bus']]];
+var SAVE='qz1',D;try{D=JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){D={}}
+var cat=0,Q=[],qi=0,score=0,streak=0,ok=0,l50=1,lsk=1,voice=D.voice!==false,locked=false,TSC=1,cur=null;
+function save(){try{var b=D.best||{};D.best=b;localStorage.setItem(SAVE,JSON.stringify({voice:voice,best:b}))}catch(e){}}
+function later(f,m){setTimeout(f,m*TSC)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
+function tn(f,d,ty,v){if(!AC||!voice)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function sf(k){if(k==='ok')[659,784,1046].forEach(function(f,i){setTimeout(function(){tn(f,.18)},i*90)});else tn(200,.3,'sawtooth',.1)}
+var VO=null,VL=[];function loadV(){try{VL=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)&&!/espeak|compact/i.test(v.name)});var sc=function(v){var n=v.name,s=0;if(/natural|neural|premium|enhanced|online/i.test(n))s+=60;if(/google|siri/i.test(n))s+=25;if(/samantha|aria|jenny|ava|zira|veena|neerja|heera|karen|moira|serena|tessa|libby|sonia|susan|allison|joanna|kendra|ivy/i.test(n))s+=30;if(/en[-_]IN/i.test(v.lang))s+=14;if(/en[-_]GB|en[-_]AU/i.test(v.lang))s+=8;if(/en[-_]US/i.test(v.lang))s+=6;if(/male|daniel|alex|fred|ravi|rishi|david|mark|george/i.test(n)&&!/female/i.test(n))s-=15;return s};VL.sort(function(a,b){return sc(b)-sc(a)});var sv=null;try{sv=localStorage.getItem('gzc_voice')}catch(e){}VO=VL.filter(function(v){return v.name===sv})[0]||VL[0]||null}catch(e){}}
+if(window.speechSynthesis){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+function nextVoice(){if(!VL.length)return;var i=VL.indexOf(VO);VO=VL[(i+1)%VL.length];try{localStorage.setItem('gzc_voice',VO.name)}catch(e){}say('Hi! I am '+VO.name.replace(/Microsoft |Google |Online|\(.*?\)|Natural/g,'').trim()+'. Let us play!',.95)}
+function say(t,rate){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);if(VO){u.voice=VO;u.lang=VO.lang}else u.lang='en-IN';u.rate=rate||.93;u.pitch=1.0;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!voice)return;say(t.replace(/\?$/,'?').replace(/\.\.\./g,','),.93)}
+function buildMenu(){var h='';CATS.forEach(function(c,i){h+='<button class="c'+i+'" data-c="'+i+'"><span>'+c[0]+'</span>'+c[1]+'</button>'});h+='<button class="c5" data-c="5"><span>🎲</span>Mixed – all topics</button>';$('cats').innerHTML=h}
+function startRound(c){cat=c;var pool=[];if(c===5){for(var i=0;i<5;i++)shuffle(DB[i]).slice(0,2).forEach(function(q){pool.push({q:q,c:i})})}else shuffle(DB[c]).slice(0,10).forEach(function(q){pool.push({q:q,c:c})});Q=shuffle(pool);qi=0;score=0;streak=0;ok=0;l50=1;lsk=1;$('ovMenu').classList.remove('on');$('ovEnd').classList.remove('on');load()}
+function load(){cur=Q[qi];locked=false;var q=cur.q;$('pg').style.width=(qi/Q.length*100)+'%';$('cat').textContent=CATS[cur.c][0]+' '+CATS[cur.c][1].toUpperCase()+' · '+(qi+1)+'/'+Q.length;$('em').textContent=CATS[cur.c][2];$('q').textContent=q[0];$('fb').textContent='';
+ var o=shuffle(q.slice(1)),h='';cur.o=o;$('opts').innerHTML='';o.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};$('opts').appendChild(b)});
+ $('b50').disabled=!l50;$('bSkip').disabled=!lsk;$('b50').textContent='✂️ 50:50 ('+l50+')';$('bSkip').textContent='⏭ Skip ('+lsk+')';$('sc').textContent=score;$('sk').textContent=streak;speak(q[0])}
+function pick(b,t){if(locked)return;ac();locked=true;var right=cur.q[1],bs=$('opts').children;
+ if(t===right){b.classList.add('ok');ok++;streak++;var g=10+Math.min(streak-1,5)*2;score+=g;sf('ok');$('fb').textContent=['Yes! 🎉','Correct! ⭐','Brilliant! 🌟','You got it! 👏'][Math.floor(Math.random()*4)]+' +'+g;speak('Correct!')}
+ else{b.classList.add('no');streak=0;sf('no');$('fb').textContent='Oops! Answer: '+right;[].forEach.call(bs,function(x){if(x.textContent===right)x.classList.add('ok')});speak('The answer is '+right)}
+ [].forEach.call(bs,function(x){x.classList.add('dis')});$('sc').textContent=score;$('sk').textContent=streak;later(function(){qi++;if(qi>=Q.length)end();else load()},t===right?1100:2200)}
+function end(){$('pg').style.width='100%';var st=ok>=Q.length*.9?3:ok>=Q.length*.6?2:ok>=Q.length*.3?1:0;$('eS').textContent=st?'⭐⭐⭐'.slice(0,st):'🌱';$('eT').textContent=st===3?'Genius!':st===2?'Well done!':'Good try!';$('eP').textContent=ok+' of '+Q.length+' correct · '+score+' points';D.best=D.best||{};if(score>(D.best[cat]||0))D.best[cat]=score;save();$('ovEnd').classList.add('on');speak($('eT').textContent)}
+$('b50').onclick=function(){if(locked||!l50)return;l50=0;var bs=[].slice.call($('opts').children).filter(function(x){return x.textContent!==cur.q[1]});shuffle(bs).slice(0,2).forEach(function(x){x.classList.add('gone')});$('b50').disabled=true;$('b50').textContent='✂️ 50:50 (0)'};
+$('bSkip').onclick=function(){if(locked||!lsk)return;lsk=0;streak=0;qi++;if(qi>=Q.length)end();else load()};
+$('bRead').onclick=function(){voice=!voice;$('bRead').textContent=voice?'🔊':'🔇';save();if(voice&&cur)speak(cur.q[0]);else if(window.speechSynthesis)speechSynthesis.cancel()};$('bRead').textContent=voice?'🔊':'🔇';
+$('bMenu').onclick=function(){$('ovMenu').classList.add('on')};$('bHome').onclick=function(){$('ovEnd').classList.remove('on');$('ovMenu').classList.add('on')};$('bAgain').onclick=function(){startRound(cat)};
+$('cats').onclick=function(e){var b=e.target.closest('button');if(b){ac();startRound(+b.dataset.c)}};
+$('bShare').onclick=function(){var t='I scored '+score+' on Brain Quest! Can you beat me?',u=location.href.split('?')[0];if(navigator.share)navigator.share({title:'Brain Quest',text:t,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(t+' '+u);$('bShare').textContent='Copied!'}catch(e){}}};
+$('bVo').onclick=function(){ac();nextVoice()};buildMenu();
+window.QZ={get:function(){return{q:qi,n:Q.length,score:score,ok:ok,locked:locked}},fast:function(){TSC=.02},right:function(){var r=cur.q[1];[].forEach.call($('opts').children,function(b){if(b.textContent===r)b.click()})},wrong:function(){var r=cur.q[1];var a=[].filter.call($('opts').children,function(b){return b.textContent!==r})[0];a.click()},count:function(){return DB.map(function(a){return a.length})}};
+})();
+</script>
+</body>
+</html>

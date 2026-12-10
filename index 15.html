@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2a9df4">
+<title>Spell It! – Free spelling game for kids</title>
+<meta name="description" content="A fun spelling game for kids. Look at the picture, hear the word and tap the letters to spell it. Three levels, hints and stars. Free, no download.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:ui-rounded,'Baloo 2','Nunito','Comic Sans MS','Trebuchet MS',system-ui,sans-serif;color:#17325c;background:linear-gradient(#58c3ff,#c9f0ff 55%,#fff6c9) fixed;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body:before{content:'☁️';position:fixed;left:6%;top:12%;font-size:70px;opacity:.7;animation:fl 9s infinite alternate ease-in-out}body:after{content:'☁️';position:fixed;right:4%;top:28%;font-size:50px;opacity:.6;animation:fl 12s infinite alternate-reverse ease-in-out}@keyframes fl{to{transform:translateX(40px)}}
+#app{position:relative;z-index:2;height:100%;max-width:520px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:8px;font-weight:900}.sp{flex:1}
+.chip{background:#fff;border-radius:16px;padding:7px 13px;font-size:15px;box-shadow:0 4px 0 #0002;font-weight:900}
+.bar{height:12px;border-radius:8px;background:#ffffffaa;overflow:hidden;box-shadow:inset 0 2px 3px #0002}.bar i{display:block;height:100%;width:0;background:linear-gradient(#ffd23f,#ff9f1a);border-radius:8px;transition:width .4s}
+.pic{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.em{font-size:min(34vw,170px);line-height:1;filter:drop-shadow(0 10px 8px #0003);animation:bob 2.2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.em.ok{animation:ok .6s}@keyframes ok{40%{transform:scale(1.3) rotate(-8deg)}}
+.say{border:0;border-radius:20px;background:#ffd23f;color:#5a3b00;font:900 17px inherit;font-family:inherit;padding:9px 18px;box-shadow:0 5px 0 #c99100;cursor:pointer}.say:active{transform:translateY(3px);box-shadow:0 2px 0 #c99100}
+.slots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.slot{width:48px;height:58px;border-radius:14px;background:#fff;border:3px dashed #7ec8f5;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;text-transform:uppercase;color:#1565c0;cursor:pointer}
+.slot.f{border-style:solid;border-color:#3aa0ee;box-shadow:0 4px 0 #3aa0ee}.slot.h{background:#fff4b8;color:#b36b00}.slots.bad{animation:sh .4s}.slots.good .slot{background:#c8f7c5;border-color:#34c759;color:#0a7a2e;animation:pop .5s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes pop{50%{transform:translateY(-12px)}}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:70px}
+.tile{width:54px;height:62px;border-radius:15px;border:0;font:900 32px inherit;font-family:inherit;text-transform:uppercase;color:#fff;box-shadow:0 5px 0 #0003;cursor:pointer}.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}.tile.u{opacity:.18;pointer-events:none;box-shadow:none}
+.t0{background:#ff6b6b}.t1{background:#4dabf7}.t2{background:#51cf66}.t3{background:#ff922b}.t4{background:#cc5de8}.t5{background:#20c997}
+.row{display:flex;gap:8px;justify-content:center}
+.sm{border:0;border-radius:16px;background:#ffffffcc;color:#17325c;font:900 14px inherit;font-family:inherit;padding:10px 14px;box-shadow:0 4px 0 #0002}
+.ov{position:fixed;inset:0;background:#0d2a5acc;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:30;padding:18px}.ov.on{display:flex}
+.card{background:#fff;border-radius:30px;padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px #0006}
+.card h1{margin:0 0 4px;font-size:42px;line-height:1;color:#ff6b6b;text-shadow:0 3px 0 #ffd23f}.card p{margin:8px 0 12px;font-weight:800;opacity:.8}
+.lv{display:grid;gap:9px}.lv button,.go{border:0;border-radius:20px;padding:14px;font:900 19px inherit;font-family:inherit;color:#fff;box-shadow:0 6px 0 #0003;cursor:pointer}.lv button small{display:block;font-size:12px;opacity:.9;font-weight:800}
+.l1{background:#51cf66}.l2{background:#ff922b}.l3{background:#ff6b6b}.l4{background:#7c3aed}.go{background:#4dabf7;display:block;width:100%;margin-top:10px}.go.alt{background:#e7f1fb;color:#17325c;box-shadow:none;font-size:15px}
+.stars{font-size:38px;letter-spacing:6px}
+/*GZC_VIS*/
+body::after{content:'';position:fixed;left:-10%;right:-10%;bottom:-40px;height:28%;background:radial-gradient(ellipse 60% 100% at 30% 100%,#5cd35a 0,#3aa83f 60%,transparent 62%),radial-gradient(ellipse 70% 100% at 75% 100%,#4cc851 0,#2f9a3a 60%,transparent 62%);pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+.em{filter:drop-shadow(0 12px 8px #0003) !important;animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
+.tile{box-shadow:0 7px 0 #0003,inset 0 3px 0 #ffffff88,inset 0 -3px 0 #0002 !important;border-radius:16px !important}
+.slot{background:linear-gradient(#ffffffcc,#ffffff88) !important;box-shadow:inset 0 3px 6px #0003 !important;border:3px dashed #ffffff !important}
+.top .chip{box-shadow:0 3px 0 #0002}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><div class="chip">⭐ <span id="st">0</span></div><div class="chip">🔥 <span id="sk">0</span></div><div class="sp"></div><div class="chip" id="bVoice">🔊</div><div class="chip" id="bVo">🗣</div><div class="chip" id="bMenu">☰</div></div>
+ <div class="bar"><i id="pg"></i></div>
+ <div class="pic"><div class="em" id="em">🐱</div><button class="say" id="bSay">🔊 Say it</button></div>
+ <div class="slots" id="slots"></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="row"><button class="sm" id="bHint">💡 Hint (-1⭐)</button><button class="sm" id="bClr">↺ Clear</button><button class="sm" id="bSkip">⏭ Skip</button></div>
+</div>
+<div class="ov on" id="ovMenu"><div class="card"><h1>Spell It!</h1><p>Look at the picture, hear the word, tap the letters!</p><div class="lv" id="lv"><button class="l1" data-l="1">🌱 Easy<small>3–4 letter words</small></button><button class="l2" data-l="2">🌟 Medium<small>5 letter words</small></button><button class="l3" data-l="3">🚀 Hard<small>6–8 letter words</small></button><button class="l4" data-l="0">🎲 Mix<small>All levels</small></button></div></div></div>
+<div class="ov" id="ovEnd"><div class="card"><h1 id="eT">Great job!</h1><div class="stars" id="eS">⭐⭐⭐</div><p id="eP"></p><button class="go" id="bAgain">▶ Play again</button><button class="go alt" id="bShare">💬 Tell friends</button><button class="go alt" id="bHome">Menu</button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var W1='cat🐱 dog🐶 sun☀️ bus🚌 hat🎩 pig🐷 cow🐮 bee🐝 fox🦊 egg🥚 bed🛏️ car🚗 key🔑 owl🦉 ant🐜 bat🦇 map🗺️ box📦 bag👜 hen🐔 fish🐟 frog🐸 duck🦆 star⭐ moon🌙 tree🌳 ball⚽ book📖 cake🎂 milk🥛 rain🌧️ bell🔔 drum🥁 ring💍 lion🦁 bear🐻 crab🦀 wolf🐺 goat🐐 sock🧦 shoe👟 gift🎁'.split(' ');
+var W2='apple🍎 tiger🐯 zebra🦓 horse🐴 mango🥭 pizza🍕 house🏠 clock🕐 snake🐍 bread🍞 train🚆 plane✈️ robot🤖 whale🐳 grape🍇 lemon🍋 tooth🦷 heart❤️ camel🐪 panda🐼 candy🍬 spoon🥄 mouse🐭 shark🦈 sheep🐑 cloud☁️ flame🔥 music🎵 crown👑 chick🐥 eagle🦅'.split(' ');
+var W3='banana🍌 rabbit🐰 monkey🐵 rocket🚀 guitar🎸 orange🍊 flower🌸 dragon🐉 castle🏰 pencil✏️ spider🕷️ turtle🐢 cheese🧀 dolphin🐬 penguin🐧 balloon🎈 giraffe🦒 tractor🚜 rainbow🌈 cherry🍒 camera📷 school🏫 carrot🥕 potato🥔 tomato🍅 peacock🦚 elephant🐘 octopus🐙 volcano🌋 trophy🏆 diamond💎 popcorn🍿'.split(' ');
+function parse(a){return a.map(function(s){var m=s.match(/^[a-z]+/)[0];return{w:m,e:s.slice(m.length)}})}
+var POOL={1:parse(W1),2:parse(W2),3:parse(W3)};
+var SAVE='sp1',D;try{D=JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){D={}}
+var stars=D.stars||0,streak=0,voice=D.voice!==false,lvl=1,Q=[],qi=0,cur=null,slots=[],used=[],hinted=0,round=0,got=0,tries=0,TSC=1,locked=false;
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({stars:stars,voice:voice}))}catch(e){}}
+function later(f,m){setTimeout(f,m*TSC)}
+var VO=null,VL=[];function loadV(){try{VL=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)&&!/espeak|compact/i.test(v.name)});var sc=function(v){var n=v.name,s=0;if(/natural|neural|premium|enhanced|online/i.test(n))s+=60;if(/google|siri/i.test(n))s+=25;if(/samantha|aria|jenny|ava|zira|veena|neerja|heera|karen|moira|serena|tessa|libby|sonia|susan|allison|joanna|kendra|ivy/i.test(n))s+=30;if(/en[-_]IN/i.test(v.lang))s+=14;if(/en[-_]GB|en[-_]AU/i.test(v.lang))s+=8;if(/en[-_]US/i.test(v.lang))s+=6;if(/male|daniel|alex|fred|ravi|rishi|david|mark|george/i.test(n)&&!/female/i.test(n))s-=15;return s};VL.sort(function(a,b){return sc(b)-sc(a)});var sv=null;try{sv=localStorage.getItem('gzc_voice')}catch(e){}VO=VL.filter(function(v){return v.name===sv})[0]||VL[0]||null}catch(e){}}
+if(window.speechSynthesis){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+function nextVoice(){if(!VL.length)return;var i=VL.indexOf(VO);VO=VL[(i+1)%VL.length];try{localStorage.setItem('gzc_voice',VO.name)}catch(e){}say('Hi! I am '+VO.name.replace(/Microsoft |Google |Online|\(.*?\)|Natural/g,'').trim()+'. Let us play!',.95)}
+function say(t,rate){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);if(VO){u.voice=VO;u.lang=VO.lang}else u.lang='en-IN';u.rate=rate||.93;u.pitch=1.0;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,rate){if(!voice)return;say(t,rate||.82)}
+var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
+function tn(f,d,ty,v){if(!AC||!voice)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function sf(k){if(k==='tap')tn(700+Math.random()*200,.07);else if(k==='ok')[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tn(f,.2)},i*100)});else if(k==='bad'){tn(200,.25,'sawtooth',.1)}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function startRound(l){lvl=l;var pool=l===0?POOL[1].concat(POOL[2],POOL[3]):POOL[l];Q=shuffle(pool).slice(0,8);if(l===0){Q=shuffle(POOL[1]).slice(0,3).concat(shuffle(POOL[2]).slice(0,3),shuffle(POOL[3]).slice(0,2))}qi=0;got=0;streak=0;$('ovMenu').classList.remove('on');$('ovEnd').classList.remove('on');load()}
+function load(){cur=Q[qi];slots=[];used=[];hinted=0;tries=0;locked=false;$('em').textContent=cur.e;$('em').className='em';$('pg').style.width=(qi/Q.length*100)+'%';
+ var n=cur.w.length,extra=n>=6?2:n===5?1:0,letters=cur.w.split('');for(var i=0;i<extra;i++)letters.push('abcdefghijklmnoprstu'.charAt(Math.floor(Math.random()*20)));cur.tiles=shuffle(letters);
+ for(i=0;i<n;i++)slots.push(null);paint();later(function(){speak(cur.w)},350)}
+function paint(){var S=$('slots');S.className='slots';S.innerHTML='';slots.forEach(function(t,i){var d=document.createElement('div');d.className='slot'+(t!==null?' f':'')+(t!==null&&cur.hint&&cur.hint[i]?' h':'');d.textContent=t!==null?cur.tiles[t]:'';d.onclick=function(){if(locked||t===null||(cur.hint&&cur.hint[i]))return;used[t]=false;slots[i]=null;sf('tap');paint()};S.appendChild(d)});
+ var T=$('tiles');T.innerHTML='';cur.tiles.forEach(function(ch,i){var b=document.createElement('button');b.className='tile t'+(i%6)+(used[i]?' u':'');b.textContent=ch;b.onclick=function(){place(i)};T.appendChild(b)});
+ $('st').textContent=stars;$('sk').textContent=streak}
+function place(i){if(locked||used[i])return;ac();var k=slots.indexOf(null);if(k<0)return;slots[k]=i;used[i]=true;sf('tap');speak(cur.tiles[i],1);paint();if(slots.indexOf(null)<0)check()}
+function word(){return slots.map(function(t){return cur.tiles[t]}).join('')}
+function check(){locked=true;if(word()===cur.w){var gain=Math.max(1,3-tries-hinted);stars+=gain;got+=gain>=2?1:0;streak++;save();$('slots').className='slots good';$('em').className='em ok';sf('ok');later(function(){speak(cur.w+'!',.9)},200);paint();$('slots').className='slots good';later(next,1700)}
+ else{tries++;streak=0;sf('bad');$('slots').className='slots bad';later(function(){var keep=cur.hint||[];slots=slots.map(function(t,i){if(keep[i])return t;used[t]=false;return null});locked=false;paint()},550)}}
+function next(){qi++;if(qi>=Q.length)end();else load()}
+function end(){$('pg').style.width='100%';var good=Math.round(got/Q.length*3);$('eS').textContent=['🌱','⭐','⭐⭐','⭐⭐⭐'][Math.max(0,Math.min(3,good))];$('eT').textContent=got>=7?'Superstar!':got>=4?'Great job!':'Good try!';$('eP').textContent='You spelled '+Q.length+' words. Total stars: '+stars;$('ovEnd').classList.add('on');speak($('eT').textContent)}
+$('bHint').onclick=function(){if(locked)return;ac();var k=-1;for(var i=0;i<slots.length;i++){var ch=cur.w[i];if(slots[i]===null||cur.tiles[slots[i]]!==ch){k=i;break}}if(k<0)return;
+ var ti=-1;for(i=0;i<cur.tiles.length;i++)if(!used[i]&&cur.tiles[i]===cur.w[k]){ti=i;break}
+ if(ti<0){for(i=0;i<slots.length;i++)if(slots[i]!==null&&cur.tiles[slots[i]]===cur.w[k]&&i!==k&&!(cur.hint&&cur.hint[i])){ti=slots[i];slots[i]=null;used[ti]=false;break}}if(ti<0)return;
+ if(slots[k]!==null){used[slots[k]]=false}slots[k]=ti;used[ti]=true;cur.hint=cur.hint||[];cur.hint[k]=true;hinted++;if(stars>0)stars--;save();paint();if(slots.indexOf(null)<0)check()};
+$('bClr').onclick=function(){if(locked)return;var keep=cur.hint||[];slots=slots.map(function(t,i){if(keep[i])return t;if(t!==null)used[t]=false;return null});paint()};
+$('bSkip').onclick=function(){if(locked)return;streak=0;next()};
+$('bSay').onclick=function(){ac();speak(cur.w,.7)};
+$('bVo').onclick=function(){nextVoice()};$('bVoice').onclick=function(){voice=!voice;$('bVoice').textContent=voice?'🔊':'🔇';save();if(!voice&&window.speechSynthesis)speechSynthesis.cancel()};$('bVoice').textContent=voice?'🔊':'🔇';
+$('bMenu').onclick=function(){$('ovMenu').classList.add('on')};$('bHome').onclick=function(){$('ovEnd').classList.remove('on');$('ovMenu').classList.add('on')};$('bAgain').onclick=function(){startRound(lvl)};
+$('lv').onclick=function(e){var b=e.target.closest('button');if(b){ac();startRound(+b.dataset.l)}};
+$('bShare').onclick=function(){var t='I spelled '+Q.length+' words in Spell It! Try it with your kids',u=location.href.split('?')[0];if(navigator.share)navigator.share({title:'Spell It!',text:t,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(t+' '+u);$('bShare').textContent='Copied!'}catch(e){}}};
+$('st').textContent=stars;
+window.SP={get:function(){return{q:qi,n:Q.length,word:cur&&cur.w,stars:stars,locked:locked}},fast:function(){TSC=.02},solve:function(){var w=cur.w;w.split('').forEach(function(ch){for(var i=0;i<cur.tiles.length;i++)if(!used[i]&&cur.tiles[i]===ch){place(i);break}})},wrong:function(){for(var i=0;i<cur.w.length;i++){for(var j=0;j<cur.tiles.length;j++)if(!used[j]&&cur.tiles[j]!==cur.w[i]){place(j);break}}}};
+})();
+</script>
+</body>
+</html>
