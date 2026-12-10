@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EGP7YMVMYL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-EGP7YMVMYL");</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14092f">
 <link rel="canonical" href="https://gamingzoneclub.com/">
 <meta property="og:title" content="Gaming Zone Club – Free online games">
@@ -121,7 +124,7 @@ var GAMES={"tara":"PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+PHNjcmlwd
 (function(){var gf=document.getElementById('gf'),gb=document.getElementById('gb'),cur=null;
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function open_(id){if(!GAMES[id])return;var txt;try{txt=new TextDecoder('utf-8').decode(b64(GAMES[id]))}catch(e){alert('Could not load this game in this browser.');return}
-gf.innerHTML='';var f=document.createElement('iframe');f.setAttribute('allow','autoplay; fullscreen');f.srcdoc=txt;gf.appendChild(f);gf.style.display='block';gb.style.display='block';document.body.style.overflow='hidden';try{history.pushState({g:id},'','#'+id)}catch(e){}}
+try{gtag('event','select_content',{content_type:'game',content_id:id});gtag('event','game_open',{game_id:id})}catch(e){}gf.innerHTML='';var f=document.createElement('iframe');f.setAttribute('allow','autoplay; fullscreen');f.srcdoc=txt;gf.appendChild(f);gf.style.display='block';gb.style.display='block';document.body.style.overflow='hidden';try{history.pushState({g:id},'','#'+id)}catch(e){}}
 function close_(){gf.innerHTML='';gf.style.display='none';gb.style.display='none';document.body.style.overflow='';}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-game]');if(a){e.preventDefault();open_(a.dataset.game)}});
 gb.onclick=function(){close_();try{history.pushState({},'',location.pathname)}catch(e){}};
