@@ -1,8 +1,6 @@
 name: Build Android app
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/build-android.yml']
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,6 +27,10 @@ jobs:
           cp ../app-splash-2732.png assets/splash.png
           cp ../app-splash-2732.png assets/splash-dark.png
           npx capacitor-assets generate --android --iconBackgroundColor '#14092f' --splashBackgroundColor '#14092f' || true
+          RES=android/app/src/main/res
+          mkdir -p $RES/values
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n<color name="ic_launcher_background">#14092F</color>\n</resources>\n' > $RES/values/ic_launcher_background.xml
+          sed -i 's#@mipmap/ic_launcher_background#@color/ic_launcher_background#g' $RES/mipmap-anydpi-v26/*.xml || true
           npx cap sync android
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
       - name: Build debug APK
