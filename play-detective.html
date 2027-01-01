@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>60-Second Detective – Solve story mysteries with your own detective | Gaming Zone Club</title>
+<meta name="description" content="Pick your detective, follow the story, unlock clues and catch the culprit in 12 mystery cases from easy to hard. Free, no download.">
+<meta name="theme-color" content="#1b1f3a">
+<style>
+:root{--gold:#ffd23f;--red:#ff4f6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#0d1024;font-family:ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:manipulation}
+#app{position:relative;margin:0 auto;height:100vh;height:100dvh;max-width:560px;overflow:hidden;background:linear-gradient(#2a2f5e,#1a1d40 55%,#0f1129)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+button{font-family:inherit;cursor:pointer;border:0;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{background:linear-gradient(#ffe066,#f2a81d);color:#3a2200;font-weight:900;font-size:19px;border-radius:16px;padding:13px 20px;box-shadow:0 5px 0 #a8650b,0 8px 14px rgba(0,0,0,.3)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8650b}.btn:disabled{opacity:.4}
+.b2{background:linear-gradient(#3dd17a,#1ea35a);color:#fff;box-shadow:0 5px 0 #0f6b38,0 8px 14px rgba(0,0,0,.3)}
+.b4{background:linear-gradient(#ff7a8c,#d9334d);color:#fff;box-shadow:0 5px 0 #8a1428,0 8px 14px rgba(0,0,0,.3)}
+.b3{background:rgba(10,12,40,.75);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35);font-size:15px;padding:10px 14px;border:2px solid rgba(255,255,255,.4)}
+.panel{background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.4);border-radius:22px;padding:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);width:100%}
+h1{margin:4px 0;font-size:40px;line-height:.95;color:var(--gold);text-shadow:0 3px 0 #7a3b00,0 0 18px rgba(255,200,40,.35)}
+h2{margin:2px 0 8px;font-size:22px}
+p{margin:4px 0 10px;color:#e4e6ff;font-size:15px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}.top .sp{flex:1}
+.pill{background:rgba(10,12,40,.8);border:2px solid var(--gold);border-radius:999px;padding:3px 11px;font-weight:900;font-size:14px;white-space:nowrap}
+.col{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px}.row>*{flex:1}.center{margin:auto 0}
+.avb svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.cs{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border-radius:16px;padding:10px;margin-bottom:8px;background:linear-gradient(#4a52b0,#2e3480);border:2px solid rgba(255,255,255,.4);box-shadow:0 4px 0 #1a1e55}
+.cs .e{font-size:30px;width:42px;text-align:center}.cs b{display:block;font-size:16px}.cs small{display:block;font-size:12px;color:#cfd6ff}.cs .st{margin-left:auto;color:var(--gold);font-weight:900;font-size:14px;letter-spacing:2px;white-space:nowrap}
+.cs.lk{background:#414669;box-shadow:0 4px 0 #262a48;color:#aab;border-color:rgba(255,255,255,.15)}.cs.cur{border-color:var(--gold);animation:pl 1.2s infinite}
+@keyframes pl{50%{transform:scale(1.02)}}
+.tier{text-align:left;margin:10px 2px 6px;color:var(--gold);font-weight:900;font-size:15px}
+/* story */
+#stp{position:relative;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.5);flex:1;display:flex;flex-direction:column;min-height:300px}
+#stbg{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;font-size:96px;position:relative}
+#stbg .d{position:absolute;font-size:60px;opacity:.35}
+#stbot{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 6px;background:rgba(10,12,40,.55)}
+#stav{flex:none;width:92px}
+#stt{flex:1;margin:0;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.35;border-radius:16px;min-height:96px;background:#fff8d6;color:#3a2a10;border:3px solid #c79a3a;text-align:left}
+#stt.av{background:#fff;color:#1a2a5a;border-color:#4a6ad8}
+#stt .who{display:block;font-size:11px;letter-spacing:.08em;margin-bottom:3px;color:#9a6a1a}#stt.av .who{color:#4a6ad8}
+.dots{display:flex;gap:5px;justify-content:center;margin:8px 0}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:var(--gold)}
+.sline{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 10px;margin-bottom:8px;text-align:left}
+.sline .f{width:54px;flex:none}.sline b{font-size:16px}.sline small{display:block;color:#cfd6ff;font-size:12px}.sline .q{font-size:13px;color:#fff;margin-top:2px;font-style:italic}
+/* play */
+#hud{display:flex;align-items:center;gap:8px}
+#tim{font-size:26px;font-weight:900;color:var(--gold);min-width:52px;text-align:center;text-shadow:0 2px 0 #000;font-variant-numeric:tabular-nums}
+#tim.lo{color:var(--red)}#tim.dn{font-size:13px;color:#aab}
+#ctitle{flex:1;padding-left:34px;text-align:center;font-weight:900;font-size:14px;line-height:1.1}#ctitle small{display:block;font-weight:700;color:#cfd4ff;font-size:11px}
+#avrow{display:flex;gap:8px;align-items:center;margin:6px 0 4px}#avw{width:50px;flex:none}#avb{flex:1;background:#fff;color:#1a2a5a;border:3px solid #4a6ad8;border-radius:14px;padding:6px 10px;font-weight:800;font-size:13px;line-height:1.25;position:relative;min-height:46px;display:flex;align-items:center}
+#avb::before{content:"";position:absolute;left:-10px;top:14px;border:8px solid transparent;border-right-color:#4a6ad8;border-left:0}
+#scene{position:relative;border-radius:18px;border:3px solid #fff7;overflow:hidden;flex:1;min-height:170px;touch-action:manipulation}
+#scene .dec{position:absolute;font-size:64px;opacity:.26;pointer-events:none}
+.ob{position:absolute;font-size:30px;line-height:1;background:none;padding:3px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));transition:transform .15s}
+.ob:active{transform:translate(-50%,-50%) scale(1.25)}
+.ob.cq{animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%,100%{filter:drop-shadow(0 0 0 #ffd23f)}50%{filter:drop-shadow(0 0 8px #fff)}}
+.ob.lk{opacity:.55}.ob.lk::after{content:"\1F512";position:absolute;right:-6px;top:-6px;font-size:15px}
+.ob.fd{opacity:.3;animation:none}
+.ob.cf{opacity:1;animation:none;filter:drop-shadow(0 0 10px #ffd23f)}
+.ob.hint{animation:hb .6s infinite}@keyframes hb{50%{transform:translate(-50%,-50%) scale(1.5)}}
+#toast{position:absolute;left:8px;right:8px;top:8px;background:#fffbe8;color:#2a2060;border:3px solid #f0a92b;border-radius:14px;padding:6px 10px;font-weight:800;font-size:14px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+#toast.on{opacity:1}
+#nb{background:#fff8d6;color:#3a2a10;border-radius:10px;border:3px solid #c79a3a;padding:5px 8px;margin:6px 0 4px;font-size:12.5px;font-weight:700;max-height:92px;overflow-y:auto;text-align:left;line-height:1.3}
+#nb b{display:block;font-size:11px;color:#9a6a1a;letter-spacing:.06em}#nb div{margin-top:1px}#nb .em{color:#aaa;font-weight:600}
+#sus{display:flex;gap:5px;justify-content:center}
+.sc{flex:1;max-width:72px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35);border-radius:12px;padding:2px 1px 3px;position:relative;text-align:center;font-size:10px;font-weight:800;line-height:1}
+.sc svg{width:100%;height:auto;display:block}.sc.sel{border-color:var(--gold);background:rgba(255,210,63,.28);transform:translateY(-3px)}
+.sc.x{opacity:.35}.sc.x::after{content:"\2715";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;color:#ff5a6a;font-weight:900}
+.sc .it{position:absolute;right:-1px;top:30px;font-size:16px}
+#prof{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:5px 9px;margin-top:5px;font-size:12.5px;text-align:left;line-height:1.3;min-height:48px}
+#prof b{color:var(--gold)}#prof i{color:#fff}
+.acts{display:flex;gap:6px;margin-top:6px}.acts .btn{flex:1;font-size:15px;padding:9px 4px}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:30}#fx span{position:absolute;font-size:26px;animation:up 1.1s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-160px) scale(1.3) rotate(30deg)}}
+.stars{font-size:46px;letter-spacing:4px;color:var(--gold);text-shadow:0 3px 0 #7a3b00}.stars .o{color:#4a4f80}
+.nb2{background:rgba(255,210,63,.2);border:2px dashed var(--gold);border-radius:12px;padding:6px;margin:6px 0;font-size:14px}
+.cl{text-align:left;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:14px}.cl b{color:var(--gold)}
+.bdg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bd{background:rgba(255,255,255,.1);border-radius:14px;padding:8px;font-size:12px;border:2px solid rgba(255,255,255,.25);text-align:left}.bd b{display:block;font-size:14px;color:var(--gold)}.bd.l{opacity:.45;filter:grayscale(1)}.bd .ic{font-size:26px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.stat div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px;font-size:12px}.stat b{display:block;font-size:20px;color:var(--gold)}
+#cf{position:absolute;inset:0;background:rgba(5,6,24,.8);display:none;align-items:center;justify-content:center;z-index:25;padding:20px}#cf.on{display:flex}#cf .panel{background:#2a2f6e}.cf1{width:100px;margin:0 auto}
+.av3{display:flex;gap:8px}.av3 button{flex:1;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.3);border-radius:16px;padding:6px 2px;font-weight:900;font-size:13px}.av3 button.on{border-color:var(--gold);background:rgba(255,210,63,.25)}
+input{width:100%;padding:10px;border-radius:12px;border:3px solid #fff8;background:#fff;color:#222;font:800 17px inherit;font-family:inherit;text-align:center;margin:6px 0}
+
+/* animated rigs */
+.avs{overflow:visible;display:block;width:100%;height:auto}
+.avs *{transform-box:view-box}
+.avs .body{transform-origin:50px 120px;animation:br 3.2s ease-in-out infinite}
+.avs .head{transform-origin:50px 76px;animation:hd 4.2s ease-in-out infinite}
+.avs .armL{transform-origin:30px 84px;animation:swl 3.6s ease-in-out infinite}
+.avs .armR{transform-origin:70px 84px;animation:swr 3.1s ease-in-out infinite}
+.avs .bl{transform-origin:50px 50px;animation:bk 4.6s infinite}
+.avs .mo{opacity:0}
+@keyframes br{50%{transform:scaleY(1.025)}}
+@keyframes hd{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-1.2px)}}
+@keyframes swl{50%{transform:rotate(3deg)}}@keyframes swr{50%{transform:rotate(-3deg)}}
+@keyframes bk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes gR{0%,100%{transform:rotate(-6deg)}20%{transform:rotate(-60deg)}40%{transform:rotate(-25deg)}60%{transform:rotate(-80deg)}80%{transform:rotate(-35deg)}}
+@keyframes gL{0%,100%{transform:rotate(4deg)}30%{transform:rotate(38deg)}55%{transform:rotate(12deg)}80%{transform:rotate(46deg)}}
+@keyframes hn{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(2deg) translateY(1.5px)}}
+@keyframes mt{0%{opacity:0}50%{opacity:1}}@keyframes mt2{0%{opacity:1}50%{opacity:0}}
+.talk .avs .armR,.avs.talk .armR{animation:gR 1.9s ease-in-out infinite}
+.avs.talk .armL{animation:gL 2.4s ease-in-out infinite}
+.avs.talk .head{animation:hn .55s ease-in-out infinite}
+.talk .mo{animation:mt .26s steps(1) infinite}.talk .mc{animation:mt2 .26s steps(1) infinite}
+.avs.m-cheer{transform-origin:50px 120px;animation:jp .75s ease-in-out infinite}
+@keyframes jp{50%{transform:translateY(-9px)}}
+.avs.m-cheer .armL{animation:wvl .5s ease-in-out infinite}.avs.m-cheer .armR{animation:wvr .5s ease-in-out infinite}
+@keyframes wvl{0%,100%{transform:rotate(145deg)}50%{transform:rotate(165deg)}}@keyframes wvr{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-165deg)}}
+.avs.m-think .armR{animation:none;transform:rotate(-132deg)}.avs.m-think .head{animation:none;transform:rotate(6deg)}
+.avs.m-oops .armL{animation:none;transform:rotate(26deg)}.avs.m-oops .armR{animation:none;transform:rotate(-26deg)}.avs.m-oops .head{animation:none;transform:rotate(-5deg) translateY(2px)}
+.avs.m-wave .armR{animation:wv .55s ease-in-out infinite}@keyframes wv{0%,100%{transform:rotate(-135deg)}50%{transform:rotate(-168deg)}}
+.avs.m-think.talk .armR{animation:none}
+.fs{overflow:visible}.fs *{transform-box:view-box}
+.fs .fh{transform-origin:30px 52px;animation:hd 4s ease-in-out infinite}
+.fs .bl{transform-origin:30px 36px;animation:bk 5s infinite}
+.fs .mo{opacity:0}
+.talk .fs .fh{animation:hn .5s ease-in-out infinite}
+.pop{animation:pp .45s ease-out}@keyframes pp{30%{transform:translateY(-8px) scale(1.06)}}
+.sline.talk{border-color:var(--gold);background:rgba(255,210,63,.18)}
+.sline.talk .f{animation:pp .5s ease-in-out infinite}
+@keyframes flt{50%{translate:0 -4px}}
+/* 3D story stage */
+#stbg{perspective:620px;overflow:hidden}
+#stbg .wd{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+#stbg .wd2{position:absolute;inset:0;transform-style:preserve-3d;animation:cam 9s ease-in-out infinite,dolly 1.1s ease-out}
+@keyframes cam{0%,100%{transform:rotateY(-4deg) rotateX(1deg)}50%{transform:rotateY(4deg) rotateX(-1deg)}}
+@keyframes dolly{from{translate:0 0 -90px;opacity:.2}to{translate:0 0 0;opacity:1}}
+#stbg .floor{position:absolute;left:-30%;right:-30%;bottom:-6%;height:62%;transform:rotateX(68deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 38px),linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35))}
+#stbg .dz{position:absolute;font-size:64px;opacity:.4;animation:dr 6s ease-in-out infinite}
+@keyframes dr{50%{translate:6px -10px}}
+#stbg .prop{position:absolute;left:50%;top:42%;margin:-60px 0 0 -60px;width:120px;height:120px;display:flex;align-items:center;justify-content:center;font-size:96px;transform:translateZ(40px)}
+#stbg .prop span{display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));animation:ps 4s ease-in-out infinite}
+@keyframes ps{0%,100%{transform:translateY(0) rotateY(-14deg)}50%{transform:translateY(-12px) rotateY(14deg)}}
+#stbg .pshadow{position:absolute;left:50%;top:62%;width:90px;height:20px;margin-left:-45px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(4px);transform:translateZ(10px);animation:sh2 4s ease-in-out infinite}
+@keyframes sh2{50%{transform:translateZ(10px) scale(.8);opacity:.6}}
+#stbg .lbl{position:absolute;left:10px;top:50px;font-size:13px;font-weight:900;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:10px;z-index:3}
+#stbg .culp{position:absolute;right:10%;bottom:12%;width:90px;text-align:center;font-weight:900;font-size:12px;background:rgba(0,0,0,.45);border-radius:14px;padding:4px;transform:translateZ(70px);animation:cg 1.2s ease-out}
+#stbg .culp svg{width:100%;display:block;animation:shk .5s 2}
+@keyframes cg{from{translate:0 -120px;opacity:0}to{translate:0 0;opacity:1}}@keyframes shk{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#stav{width:100px}
+.ob{animation:flt 3.4s ease-in-out infinite}
+.ob.cq{animation:sh 2.4s ease-in-out infinite,flt 3s ease-in-out infinite}
+.ob.fd,.ob.cf{animation:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="home" class="scr on">
+ <div class="top"><span class="sp"></span><div class="pill">&#128269; <span class="rk">Rookie</span></div></div>
+ <div class="center col" style="align-items:center">
+  <img src="data:image/png;base64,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" alt="Gaming Zone Club" style="height:46px">
+  <h1 style="text-align:center">60-SECOND<br>DETECTIVE<span style="display:block;font-size:16px;color:#fff;margin-top:6px;text-shadow:0 2px 0 rgba(0,0,0,.4)">Story mysteries. Crack the case!</span></h1>
+  <div class="avb" id="hav" style="width:150px"></div><div style="font-weight:900;font-size:18px" id="hnm"></div>
+  <div class="panel" style="padding:12px"><div class="col">
+   <button class="btn b2" id="bplay" style="font-size:22px">&#9654; Play</button>
+   <div class="row"><button class="btn b3" id="bav">Change detective</button><button class="btn b3" id="bbad">Badges</button></div>
+   <div class="row"><button class="btn b3" id="bprog">Progress</button><button class="btn b3" id="bsnd">Sound: on</button></div>
+  </div></div>
+ </div>
+</div>
+
+<div id="pick" class="scr"><div class="top"><button class="btn b3 back" data-to="home">&#8249; Back</button></div><div class="panel"><h2>Choose your detective</h2><div class="av3" id="a3"></div><div style="font-size:13px;color:#cfd6ff;margin-top:8px">Your name</div><input id="nm" maxlength="12" autocomplete="off"><button class="btn b2" id="pok" style="width:100%">Done</button></div></div>
+<div id="cases" class="scr"><div class="top"><button class="btn b3 back" data-to="home">&#8249; Back</button><span class="sp"></span><div class="pill">&#11088; <span id="tot">0</span></div></div><div class="panel"><h2>Case files</h2><div id="cl"></div></div></div>
+<div id="story" class="scr"><div id="stp"><div id="stbg"></div><div id="stbot"><div id="stav"></div><div id="stt"></div></div></div><div class="dots" id="sdots"></div><button class="btn b2" id="snx" style="width:100%">Next &#9654;</button></div>
+<div id="meet" class="scr"><div class="panel"><h2>Meet the suspects</h2><p style="margin-top:-4px">One of them did it. Listen to their stories.</p><div id="ml" style="margin-top:6px"></div><button class="btn b2" id="mgo" style="width:100%;margin-top:6px">Start investigating &#128269;</button></div></div>
+<div id="play" class="scr" style="padding-bottom:calc(8px + env(safe-area-inset-bottom))">
+ <div id="hud"><button class="btn b3" id="pq" style="padding:6px 10px;font-size:14px">&#8249; Quit</button><div id="ctitle"></div><div id="tim">60</div></div>
+ <div id="avrow"><div id="avw"></div><div id="avb"></div></div>
+ <div id="scene"><div id="toast"></div></div>
+ <div id="nb"></div>
+ <div id="sus"></div><div id="prof">Tap a suspect to read their profile.</div>
+ <div class="acts"><button class="btn b3" id="bhint">&#128161; Hint</button><button class="btn b3" id="bx" disabled>Cross out</button><button class="btn b4" id="bacc" disabled>Accuse!</button></div>
+ <div id="cf"><div class="panel" id="cfp"></div></div>
+</div>
+<div id="result" class="scr"><div class="panel center" id="rp"></div></div>
+<div id="badges" class="scr"><div class="top"><button class="btn b3 back" data-to="home">&#8249; Back</button></div><div class="panel"><h2>Badges</h2><div class="bdg" id="bl"></div></div></div>
+<div id="prog" class="scr"><div class="top"><button class="btn b3 back" data-to="home">&#8249; Back</button></div><div class="panel" id="pg"></div></div>
+<div id="fx"></div>
+</div>
+<script>/*GZC_WA*/(function(){var U='https://gamingzoneclub.com/?ref=detective';function wa(t){t=(t||'')+'';t=t.replace(/https?:\/\/\S+/g,'').trim();var m=(t?t+' ':'Play free games with me! ')+U;var u='https://wa.me/?text='+encodeURIComponent(m);var w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w){try{window.top.location.href=u}catch(e){location.href=u}}}window.GZC_WA=wa;try{Object.defineProperty(navigator,'share',{value:function(d){wa((d&&d.text)||'');return Promise.resolve()},configurable:true})}catch(e){}try{Object.defineProperty(navigator,'canShare',{value:function(){return true},configurable:true})}catch(e){}})();</script>
+<script>
+"use strict";
+const CASES=[
+{t:0,title:'The Missing Cookie Jar',pl:'Kitchen',e:'🍪',bg:'linear-gradient(#f0c987,#b9803f)',dec:['🍳','🪟','🫖'],
+ beats:[['n','It is a sunny Saturday. Grandma baked a big jar of chocolate cookies for the whole family.'],['n','But when she came back from the garden… the jar was EMPTY! Only a few crumbs were left.'],['a','Do not worry, Grandma! I am {me}, the best detective in town. I will find who took them!']],
+ S:[{n:'Dad',r:'Reads the newspaper',hat:'blue',gl:1,item:'📰',say:'I was reading my newspaper. Cookies? What cookies?'},{n:'Mia',r:'Little sister',hat:'yellow',gl:0,item:'🧸',say:'I was playing with my teddy bear in my room!'},{n:'Grandpa',r:'Loves his tea',hat:'green',gl:1,item:'🍵',say:'I only sipped my tea by the window.'}],cul:2,
+ C:[{e:'🍪',lab:'Cookie jar',t:'Chocolatey prints on the jar. One smudge looks just like the rim of EYEGLASSES!',a:'gl',v:1},{e:'🧵',lab:'Lid thread',t:'A little GREEN thread is caught on the jar lid.',a:'hat',v:'green'}],
+ F:[{e:'🐈',lab:'Cat',t:'The cat is licking milk, not chocolate. Not the thief!'},{e:'🥛',lab:'Milk glass',t:'Just a glass of milk. Nothing unusual.'},{e:'🪑',lab:'Chair',t:'A chair was pushed up to the shelf. Someone reached high!'}],
+ sol:'The thief wore glasses (Dad or Grandpa) and a green hat. Only Grandpa fits both clues.',
+ end:[['n','Grandpa blushed. "Guilty! Those cookies were just too tasty."'],['a','Case closed! Next time just ask Grandma. She will happily bake more.']]},
+{t:0,title:'The Lost Football',pl:'Playground',e:'⚽',bg:'linear-gradient(#8fd8ff,#4aa36a)',dec:['🌳','🛝','☁️'],
+ beats:[['n','At the school playground the big match was about to start. But the football had disappeared!'],['a','Everybody stay calm. Detective {me} is on the case. Let me look around.']],
+ S:[{n:'Raj',r:'Team captain',hat:'red',gl:0,item:'🏏',say:'I was warming up with my bat!'},{n:'Tina',r:'Kite flyer',hat:'blue',gl:1,item:'🪁',say:'I was flying my kite near the fence.'},{n:'Omar',r:'Goalkeeper',hat:'red',gl:1,item:'🧤',say:'I was putting on my gloves.'}],cul:0,
+ C:[{e:'👧',lab:'Girl on the bench',t:'A little girl saw it: "The ball-taker was wearing a RED cap!"',a:'hat',v:'red'},{e:'👦',lab:'Boy by the slide',t:'A boy says: "I saw the face. NO glasses!"',a:'gl',v:0}],
+ F:[{e:'🛝',lab:'Slide',t:'Nothing here but a shiny slide.'},{e:'🐕',lab:'Dog',t:'The dog wags its tail. It does not know anything.'},{e:'🌳',lab:'Tree',t:'The ball is not stuck in the tree. Good check!'}],
+ sol:'A red cap means Raj or Omar. No glasses means Raj.',
+ end:[['n','Raj looked down. "I only wanted extra practice. I am sorry!"'],['a','Honesty wins the day. Now let us all play the match together!']]},
+{t:0,title:'The Vanished Birthday Cake',pl:'Party room',e:'🎂',bg:'linear-gradient(#e08ad8,#7a3a9a)',dec:['🎈','🎉','🎊'],
+ beats:[['n','It was the big birthday party. A huge cake sat on the table. Then, in a blink, the cake was gone!'],['a','A missing cake is a sweet mystery. Let us crack it, {me} style!']],
+ S:[{n:'Lila',r:'Party chef',hat:'white',gl:0,item:'🥄',say:'I was in the kitchen washing spoons.'},{n:'Uncle Sam',r:'Gift wrapper',hat:'purple',gl:1,item:'🎁',say:'I was wrapping presents.'},{n:'Dev',r:'Balloon boy',hat:'orange',gl:0,item:'🎈',say:'I was blowing up balloons!'}],cul:2,
+ C:[{e:'🎈',lab:'Balloon string',t:'A BALLOON string is stuck in the frosting on the table.',a:'item',v:'🎈'},{e:'🪞',lab:'Mirror',t:'In the mirror a guest saw the cake thief: NO glasses.',a:'gl',v:0}],
+ F:[{e:'🎁',lab:'Presents',t:'Only wrapped presents. No crumbs here.'},{e:'🪑',lab:'Chair',t:'An ordinary chair.'},{e:'🍬',lab:'Candy bowl',t:'The candy is all there. The thief wanted CAKE!'}],
+ sol:'A balloon string points to Dev or nobody else with a balloon. No glasses rules out Uncle Sam, and Lila has no balloon.',
+ end:[['n','Dev lifted a cloth. Under the table sat the cake, already half eaten!'],['a','Case closed! Next time share first, Dev. Happy birthday everyone!']]},
+{t:0,title:'The Missing Library Book',pl:'Library',e:'📚',bg:'linear-gradient(#a8784a,#4a2c14)',dec:['📚','🕰️','🪟'],
+ beats:[['n','The rare Dragon Atlas vanished from the library shelf. Four people were nearby.'],['a','Books do not walk away on their own. Time to find the reader who borrowed it without asking!']],
+ S:[{n:'Ms. Rao',r:'Librarian',hat:'purple',gl:1,item:'📚',say:'I was stamping books at the desk.'},{n:'Kabir',r:'Comic fan',hat:'red',gl:0,item:'🎒',say:'I was reading comics in the corner.'},{n:'Sana',r:'Student',hat:'green',gl:1,item:'🎒',say:'I was hunting for a pencil.'},{n:'Mr. Dev',r:'Handyman',hat:'blue',gl:0,item:'📚',say:'I was fixing a shelf.'}],cul:2,
+ C:[{e:'📚',lab:'Dusty shelf',t:'A strap mark in the dust shows a BACKPACK was leaned here.',a:'item',v:'🎒'},{e:'🪟',lab:'Window',t:'In the window glass, the thief reflection shows GLASSES.',a:'gl',v:1}],
+ F:[{e:'📖',lab:'Open book',t:'A fairy tale lies open. Nothing suspicious.'},{e:'🕰️',lab:'Clock',t:'The clock ticks. It is nearly closing time.'},{e:'🪑',lab:'Reading chair',t:'A cosy chair, still warm. Someone just left it.'}],
+ sol:'Backpack means Kabir or Sana. Glasses means Sana.',
+ end:[['n','Sana opened her bag. "I wanted to read about dragons tonight. I forgot to ask."'],['a','Always ask a librarian first. Case closed!']]},
+{t:1,title:'The Stolen Painting',pl:'Museum',e:'🖼️',bg:'linear-gradient(#7d86a8,#2b3045)',dec:['🏛️','🗿','🖼️'],
+ beats:[['n','At the city museum, the famous painting "Sunset Boat" disappeared during closing time.'],['a','This one is trickier. Some places are locked until I find a lead. Let me investigate carefully!']],
+ S:[{n:'Mr. Bose',r:'Curator',hat:'grey',gl:1,item:'🗝️',w:'office',say:'I locked myself in my office.'},{n:'Ravi',r:'Guard',hat:'blue',gl:0,item:'🔦',w:'gate',say:'I guarded the front gate all night.'},{n:'Nina',r:'Artist',hat:'red',gl:1,item:'🎨',w:'gallery',say:'I was painting upstairs. I never went down!'},{n:'Joe',r:'Tourist',hat:'yellow',gl:0,item:'📷',w:'gallery',say:'I was taking photos of the dinosaur room.'}],cul:2,
+ C:[{e:'📹',lab:'Security camera',t:'The camera shows the thief walking through the GALLERY at closing time.',a:'w',v:'gallery'},{e:'🖼️',lab:'Empty frame',t:'A smudge on the glass shows the thief wears GLASSES.',a:'gl',v:1,req:0},{e:'🎨',lab:'Red paint',t:'Wet RED paint on the frame. Only a painter carries paint brushes.',a:'item',v:'🎨',req:1,conf:1}],
+ F:[{e:'🗿',lab:'Statue',t:'An old stone statue. It will not talk.'},{e:'🦴',lab:'Dino bones',t:'Big bones, no clues.'},{e:'🔦',lab:'Torch',t:'The guard torch is switched off. He stayed at the gate.'}],
+ sol:'The camera puts the thief in the gallery (Nina or Joe). Glasses point to Nina. Her paint confirms it, and she lied about staying upstairs.',
+ end:[['n','Nina sighed. "I wanted to repaint it a little. I should have asked first."'],['a','The painting is safe and back on the wall. Great teamwork!']]},
+{t:1,title:'The Secret Recipe',pl:'Bakery',e:'🥐',bg:'linear-gradient(#f0c080,#a8683a)',dec:['🥖','🍞','🎂'],
+ beats:[['n','The Golden Croissant recipe was locked in the bakery safe. This morning the safe was open and the recipe was gone!'],['a','Flour leaves footprints, and footprints leave clues. Let us follow the trail.']],
+ S:[{n:'Anil',r:'Head baker',hat:'white',gl:1,item:'🥖',w:'oven room',say:'I was baking bread in the oven room.'},{n:'Divya',r:'Delivery',hat:'orange',gl:0,item:'📦',w:'back door',say:'I delivered flour at the back door.'},{n:'Kiran',r:'Customer',hat:'pink',gl:1,item:'☕',w:'shop',say:'I was drinking coffee at the shop table.'},{n:'Tara',r:'Apprentice',hat:'brown',gl:0,item:'🥄',w:'shop',say:'I was cleaning the counter in the shop.'}],cul:3,
+ C:[{e:'👣',lab:'Flour footprints',t:'Floury footprints cross the SHOP floor to the safe.',a:'w',v:'shop'},{e:'🪞',lab:'Counter mirror',t:'In the mirror, the thief has NO glasses on.',a:'gl',v:0,req:0},{e:'🧵',lab:'Safe door',t:'A BROWN thread is caught on the safe door.',a:'hat',v:'brown',req:1,conf:1}],
+ F:[{e:'🥐',lab:'Croissant',t:'Yummy, but not a clue.'},{e:'☕',lab:'Coffee cup',t:'Kiran coffee cup is still full. Kiran sat all along.'},{e:'📦',lab:'Flour sacks',t:'Delivered and stacked neatly.'}],
+ sol:'Footprints in the shop mean Kiran or Tara. The thief has no glasses, so Tara. The brown thread confirms it.',
+ end:[['n','Tara gave back the recipe. "I only wanted to learn it faster…"'],['a','Honest work beats shortcuts. The croissants are safe!']]},
+{t:1,title:'The Suitcase Switch',pl:'Train station',e:'🚉',bg:'linear-gradient(#6a8ec0,#2c4668)',dec:['🚂','🕰️','🚏'],
+ beats:[['n','A golden suitcase was taken from the train station. Departures are in ten minutes!'],['a','Quick thinking, {me}! Follow the wheel marks before the train leaves.']],
+ S:[{n:'Hari',r:'Porter',hat:'blue',gl:0,item:'🧳',w:'platform 2',say:'I carried bags on platform 2.'},{n:'Meera',r:'Traveller',hat:'red',gl:1,item:'🎒',w:'platform 1',say:'I waited for my train on platform 1.'},{n:'Sunil',r:'Guard',hat:'green',gl:1,item:'🔔',w:'platform 2',say:'I blew my whistle on platform 2.'},{n:'Asha',r:'Snack seller',hat:'yellow',gl:0,item:'🥪',w:'platform 1',say:'I sold sandwiches on platform 1.'}],cul:3,
+ C:[{e:'🧳',lab:'Wheel marks',t:'Suitcase wheel marks end at PLATFORM 1.',a:'w',v:'platform 1'},{e:'🎫',lab:'Torn ticket',t:'A ticket with sandwich crumbs on it. The thief carries SANDWICHES.',a:'item',v:'🥪',req:0},{e:'👓',lab:'Ticket clerk',t:'The clerk says: "The thief had NO glasses."',a:'gl',v:0,req:1,conf:1}],
+ F:[{e:'🔔',lab:'Bell',t:'The guard bell rings. Not a clue.'},{e:'🕰️',lab:'Station clock',t:'Eight minutes left!'},{e:'📰',lab:'Newspaper',t:'Yesterday news. No clue.'}],
+ sol:'Platform 1 means Meera or Asha. Sandwiches mean Asha.',
+ end:[['n','Asha opened her basket. The golden suitcase was hiding under the sandwiches!'],['a','Found just in time. All aboard, and case closed!']]},
+{t:1,title:'The Prize Pumpkin',pl:'Garden show',e:'🎃',bg:'linear-gradient(#7fd08a,#2e7a46)',dec:['🌻','🌳','🌷'],
+ beats:[['n','The Garden Show was about to pick a winner. But the giant prize pumpkin had rolled off the stage and vanished!'],['a','Muddy boots, glasses, hats… every detail counts. Let us dig in!']],
+ S:[{n:'Gopal',r:'Gardener',hat:'green',gl:0,item:'🌱',sh:'muddy',w:'greenhouse',say:'I watered plants in the greenhouse.'},{n:'Mrs. Iyer',r:'Judge',hat:'pink',gl:1,item:'📋',sh:'clean',w:'tent',say:'I judged flowers in the tent.'},{n:'Mr. Khan',r:'Neighbour',hat:'brown',gl:1,item:'🧤',sh:'muddy',w:'fence',say:'I walked my dog near the fence.'},{n:'Priya',r:'Decorator',hat:'purple',gl:0,item:'🍎',sh:'clean',w:'tent',say:'I decorated the tent.'}],cul:2,
+ C:[{e:'👢',lab:'Boot prints',t:'Deep MUDDY boot prints lead away from the pumpkin stage.',a:'sh',v:'muddy'},{e:'👓',lab:'Glasses case',t:'A GLASSES case was dropped near the wheelbarrow.',a:'gl',v:1,req:0},{e:'🧶',lab:'Hat fibre',t:'A BROWN hat fibre is stuck on the stage.',a:'hat',v:'brown',req:1,conf:1}],
+ F:[{e:'🌻',lab:'Sunflower',t:'Tall and cheerful. No clue.'},{e:'🛒',lab:'Wheelbarrow',t:'Used to carry the pumpkin away. The thief had help from this!'},{e:'🌷',lab:'Tulips',t:'Pretty and innocent.'}],
+ sol:'Muddy boots mean Gopal or Mr. Khan. The glasses case means Mr. Khan.',
+ end:[['n','Mr. Khan scratched his head. "My dog and I just wanted a closer look. Oops."'],['a','The pumpkin is back and the show can begin!']]},
+{t:2,title:'The Golden Reel',pl:'Cinema',e:'🎬',bg:'linear-gradient(#8a2a3a,#2a0c18)',dec:['🎬','🎞️','🍿'],
+ beats:[['n','The Golden Reel, the most valuable film in the country, vanished from the old cinema in the middle of the night.'],['a','Five suspects. Some may lie. I will need every lead, and some leads are red herrings. Careful now!']],
+ S:[{n:'Rohit',r:'Manager',hat:'red',gl:1,item:'🔑',w:'lobby',say:'I counted tickets in my office all night.'},{n:'Chotu',r:'Usher',hat:'red',gl:0,item:'🔦',w:'lobby',say:'I was in the projection booth the whole time!'},{n:'Lata',r:'Popcorn seller',hat:'blue',gl:0,item:'🍿',w:'lobby',say:'I sold popcorn until closing.'},{n:'Imran',r:'Projectionist',hat:'blue',gl:1,item:'🎞️',w:'booth',say:'I ran the movie in the booth.'},{n:'Neha',r:'Film critic',hat:'red',gl:0,item:'📝',w:'hall',say:'I wrote my review in the back row.'}],cul:1,
+ C:[{e:'📹',lab:'Lobby camera',t:'The camera shows the thief crossing the LOBBY with the reel tin.',a:'w',v:'lobby'},{e:'🧹',lab:'Night cleaner',t:'The cleaner saw the thief clearly: "NO glasses."',a:'gl',v:0,req:0},{e:'🧢',lab:'Aisle cap',t:'A RED cap lies in the aisle where the thief ran.',a:'hat',v:'red',req:1}],
+ F:[{e:'🖊️',lab:'Critic pen',t:'Neha pen! But she sat in the back row and many people saw her. A red herring.'},{e:'🍿',lab:'Spilled popcorn',t:'Spilled popcorn everywhere. It means nothing.'},{e:'🎟️',lab:'Ticket stub',t:'A stub from last week. Not a clue.'},{e:'🎬',lab:'Clapperboard',t:'Props. No clue.'}],
+ sol:'The lobby points to Rohit, Chotu or Lata. No glasses removes Rohit. The red cap means Chotu. He lied about the booth.',
+ end:[['n','Chotu trembled. "I wanted to watch it at home just once… I am so sorry."'],['a','The reel is safe and the lie did not fool us. Case closed, detective!']]},
+{t:2,title:'The Toy Shop Robot',pl:'Toy shop',e:'🤖',bg:'linear-gradient(#b86ad8,#5a2a8a)',dec:['🧸','🚂','🪁'],
+ beats:[['n','The shop prized Super Robot was gone from its box on opening day. Five people had been near the shelf.'],['a','Sweets, fibres, footprints… some of these are distractions. Let me tell clue from noise!']],
+ S:[{n:'Mr. Tan',r:'Owner',hat:'green',gl:1,item:'🔑',w:'back room',say:'I counted money in the back room.'},{n:'Priya',r:'Clerk',hat:'green',gl:0,item:'🧸',w:'shop floor',say:'I arranged bears on the shop floor.'},{n:'Sam',r:'Delivery',hat:'yellow',gl:0,item:'📦',w:'shop floor',say:'I dropped boxes on the shop floor.'},{n:'Aarav',r:'Young customer',hat:'yellow',gl:1,item:'🍬',w:'shop floor',say:'I only looked at the trains!'},{n:'Joy',r:'Cleaner',hat:'green',gl:0,item:'🧹',w:'back room',say:'I mopped the shop floor.'}],cul:4,
+ C:[{e:'🧵',lab:'Robot box',t:'GREEN fibres are stuck inside the empty robot box.',a:'hat',v:'green'},{e:'👣',lab:'Back door prints',t:'Footprints show the thief came from the BACK ROOM.',a:'w',v:'back room',req:0},{e:'🔍',lab:'Sticky print',t:'A clear fingerprint with no lens smudge: the thief wears NO glasses.',a:'gl',v:0,req:1}],
+ F:[{e:'🍬',lab:'Candy wrapper',t:'Aarav sweet wrapper. He was seen on the shop floor all along. Red herring.'},{e:'📦',lab:'Parcel',t:'Sam parcel is full of ordinary toys.'},{e:'🚂',lab:'Toy train',t:'It loops around and around. No clue.'},{e:'🔑',lab:'Key ring',t:'Mr. Tan keys hang where they always do.'}],
+ sol:'Green fibres mean Tan, Priya or Joy. Back room means Tan or Joy. No glasses means Joy. She lied about the shop floor.',
+ end:[['n','Joy lowered her mop. "I was just curious how it worked… I did not mean to keep it."'],['a','The robot goes home to its shelf. Another case solved!']]},
+{t:2,title:'The Aquarium Pearl',pl:'Aquarium',e:'🐠',bg:'linear-gradient(#2a9ad8,#06264a)',dec:['🐙','🐟','🪸'],
+ beats:[['n','In the city aquarium, the Moon Pearl vanished from its glass case in the middle of the night.'],['a','Wet floors and glassy reflections. This is a deep-sea mystery, and I am diving in!']],
+ S:[{n:'Kai',r:'Diver',hat:'blue',gl:0,item:'🤿',w:'tank room',say:'I checked my dive gear in the locker room.'},{n:'Anita',r:'Keeper',hat:'white',gl:1,item:'🐟',w:'office',say:'I wrote reports in my office.'},{n:'Leo',r:'Tour guide',hat:'blue',gl:1,item:'📢',w:'tank room',say:'I led a late tour past the tanks.'},{n:'Mrs. Pao',r:'Visitor',hat:'pink',gl:1,item:'📸',w:'lobby',say:'I took photos in the lobby.'},{n:'Dr. Ola',r:'Scientist',hat:'white',gl:0,item:'🔬',w:'tank room',say:'I studied jellyfish upstairs.'}],cul:4,
+ C:[{e:'💧',lab:'Wet floor',t:'Wet footprints lead out of the TANK ROOM.',a:'w',v:'tank room'},{e:'🪞',lab:'Tank glass',t:'In the tank glass, the thief reflection has NO glasses.',a:'gl',v:0,req:0},{e:'🥼',lab:'Pearl case',t:'WHITE coat fibres cling to the pearl case.',a:'hat',v:'white',req:1}],
+ F:[{e:'📸',lab:'Camera flash',t:'Mrs. Pao flash went off in the lobby. She never entered the tank room.'},{e:'🐙',lab:'Octopus',t:'The octopus is holding a shiny shell. Not the pearl! Red herring.'},{e:'🐢',lab:'Turtle',t:'The turtle blinks slowly. It saw everything, but cannot talk.'},{e:'🪸',lab:'Coral',t:'Beautiful coral. No clue.'}],
+ sol:'The tank room means Kai, Leo or Dr. Ola. No glasses removes Leo. White coat fibres mean Dr. Ola.',
+ end:[['n','Dr. Ola lowered her gaze. "I wanted to study it closely. I should have asked."'],['a','The Moon Pearl shines again. You are a true deep-sea detective!']]},
+{t:2,title:'The Midnight Diamond',pl:'Mansion',e:'🏰',bg:'linear-gradient(#4a3a7a,#120a2a)',dec:['🕯️','🏰','🌙'],
+ beats:[['n','At midnight, the priceless Star Diamond vanished from Lady Vera mansion. Five people were home.'],['a','This is the grand finale, {me}. Some people will lie, some clues are traps. Use your notebook and think!']],
+ S:[{n:'Alfred',r:'Butler',hat:'grey',gl:1,item:'🕯️',w:'library',say:'I polished candlesticks in the library.'},{n:'Rosa',r:'Maid',hat:'white',gl:0,item:'🧹',w:'kitchen',say:'I scrubbed the kitchen floor.'},{n:'Marco',r:'Chef',hat:'white',gl:1,item:'🍳',w:'kitchen',say:'I cooked midnight snacks in the kitchen.'},{n:'Lady Vera',r:'Owner',hat:'purple',gl:1,item:'💍',w:'garden',say:'I was sleeping in my room!'},{n:'Tom',r:'Gardener',hat:'green',gl:0,item:'✂️',w:'garden',say:'I trimmed hedges in the garden.'}],cul:3,
+ C:[{e:'📹',lab:'Hall camera',t:'The camera proves the thief was NOT in the library.',a:'w',v:'library',neg:1},{e:'👣',lab:'Kitchen floor',t:'The kitchen floor is spotless. The thief was NOT in the kitchen.',a:'w',v:'kitchen',neg:1,req:0},{e:'🔎',lab:'Safe door',t:'A fingerprint with a lens smudge: the thief WEARS glasses.',a:'gl',v:1,req:1},{e:'💍',lab:'Ring box',t:'An empty RING box. The thief owns a diamond ring… it was never stolen at all!',a:'item',v:'💍',req:2,conf:1}],
+ F:[{e:'✂️',lab:'Hedge clippers',t:'Tom clippers lie by the window. He trims hedges every night. Red herring.'},{e:'🔪',lab:'Missing knife',t:'A kitchen knife is missing! (Marco washed it. It is in the dishwasher.)'},{e:'🕯️',lab:'Candlestick',t:'A candlestick on its side. Alfred will tidy it.'},{e:'🌹',lab:'Rose petals',t:'Rose petals on the carpet. Pretty, but no clue.'}],
+ sol:'Not the library removes Alfred. Not the kitchen removes Rosa and Marco. Glasses remove Tom, leaving Lady Vera. Her own ring box proves she hid the diamond.',
+ end:[['n','Lady Vera sighed. "I wanted the insurance money. You are a clever detective."'],['a','The Star Diamond is found and the mystery is solved. Detective {me}, you are the Chief!']]}
+];
+
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const NC=CASES.length,TN=['Easy cases · warm-up','Medium cases · locked leads','Hard cases · liars and red herrings'];
+const RANKS=[[0,'Rookie'],[2,'Junior Detective'],[4,'Detective'],[8,'Inspector'],[12,'Chief']];
+const AVS=[{n:'Pip',d:'Sharp-eyed junior'},{n:'Zara',d:'Fearless sleuth'},{n:'Robo-D',d:'Clue-scanning robot'}];
+const HATC={red:'#e0384e',blue:'#3a7bff',green:'#2fb85a',yellow:'#ffc61a',purple:'#9a4ae0',white:'#f4f4f4',orange:'#ff8a2a',grey:'#8a90a0',pink:'#ff7fb0',brown:'#8a5a3a'};
+const SKIN=['#f7d3a8','#c98b5a','#8a5a3a','#ffdcb8','#a86b46','#e8b88a'],SHIRT=['#556','#668','#865','#586','#a65','#4a7'];
+const BDG=[['first','🔍','First Case','Solve your first case'],['t1','📗','Easy Done','Solve all easy cases'],['t2','📙','Medium Done','Solve all medium cases'],['t3','🏅','Chief Detective','Solve all hard cases'],['speed','⚡','Speedy','Solve a case within 60 seconds'],['clean','🧠','Clean Sweep','Solve 3 cases with 3 stars'],['nohint','🎯','No Hints','Solve 5 cases without hints'],['stars','🌟','Star Collector','Earn 25 stars']];
+let S;try{S=JSON.parse(localStorage.getItem('dt2'))}catch(e){}
+S=S||{};S.stars=S.stars||{};S.bd=S.bd||{};S.snd=S.snd===0?0:1;S.av=S.av||0;S.name=S.name||'';S.st=S.st||{nohint:0,three:0};
+const save=()=>{try{localStorage.setItem('dt2',JSON.stringify(S))}catch(e){}};
+const solved=()=>Object.keys(S.stars).filter(k=>S.stars[k]>0).length,totStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const rank=()=>{const n=solved();let r=RANKS[0][1];RANKS.forEach(x=>{if(n>=x[0])r=x[1]});return r};
+const me=()=>S.name||AVS[S.av].n;
+const T=s=>s.replace(/\{me\}/g,me());
+/* audio */
+let ac=null;function A(){if(!S.snd)return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,ty,v,del,sl){const a=A();if(!a)return;const n=a.currentTime+(del||0),o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(sl,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.12,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.02)}
+const SF={tap(){tone(520,.06,'square',.05)},found(){tone(700,.1,'triangle',.14);tone(1050,.2,'triangle',.14,.08)},nope(){tone(300,.1,'sine',.07,0,240)},unl(){tone(500,.1,'triangle',.12);tone(750,.1,'triangle',.12,.09);tone(1000,.18,'triangle',.12,.18)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.15,i*.13))},wrong(){tone(260,.3,'sawtooth',.08,0,150)}};
+const sfx=n=>{try{SF[n]()}catch(e){}};
+function fxBurst(emo,n){const f=$('fx');for(let i=0;i<(n||12);i++){const s=h('span','',P(emo));s.style.left=(15+Math.random()*70)+'%';s.style.top=(35+Math.random()*40)+'%';s.style.setProperty('--dx',(Math.random()*120-60)+'px');f.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+/* avatars (original art) */
+function av(t,mood){mood=mood||'happy';const sk=['#f7d3a8','#b9774c','#c7d0e0'][t],coat=['#8a5a2a','#2a7a8a','#4a5a8a'][t];
+ const ey=(x,y)=>t===2?'<rect x="'+(x-3.5)+'" y="'+(y-3)+'" width="7" height="6" rx="1.5" fill="#46e8ff"/>':'<circle cx="'+x+'" cy="'+y+'" r="2.7" fill="#222"/>';
+ let eyes,mc,mo='<ellipse cx="50" cy="62" rx="5.5" ry="5" fill="#7a1f2a"/>';
+ if(mood==='cheer'){eyes=[40,58].map(x=>'<path d="M'+(x-4)+' 50Q'+x+' 44 '+(x+4)+' 50" stroke="'+(t===2?'#46e8ff':'#222')+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>').join('');mc='<path d="M42 60Q50 71 58 60Z" fill="#7a1f2a"/>'}
+ else if(mood==='oops'){eyes='<g class="bl">'+ey(41,50)+ey(59,50)+'</g><path d="M35 43l10 3M65 43l-10 3" stroke="#333" stroke-width="2.4" stroke-linecap="round"/>';mc='<path d="M42 64Q50 57 58 64" stroke="#7a1f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}
+ else if(mood==='think'){eyes='<g class="bl">'+ey(41,50)+ey(59,50)+'</g><path d="M55 42l10-3" stroke="#333" stroke-width="2.4" stroke-linecap="round"/>';mc='<path d="M44 62h10" stroke="#7a1f2a" stroke-width="2.6" stroke-linecap="round"/>'}
+ else{eyes='<g class="bl">'+ey(41,50)+ey(59,50)+'</g>';mc='<path d="M42 60Q50 68 58 60" stroke="#7a1f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}
+ let head,hat;
+ if(t===0){head='<circle cx="50" cy="52" r="22" fill="'+sk+'"/>';hat='<path d="M26 44Q50 6 74 44Z" fill="#a0713a"/><path d="M22 44h56v6H22z" fill="#7a5226"/><path d="M60 44l22 4-4 5-20-3z" fill="#7a5226"/><circle cx="50" cy="20" r="3" fill="#7a5226"/>'}
+ else if(t===1){head='<circle cx="82" cy="60" r="8" fill="#222"/><circle cx="50" cy="52" r="22" fill="'+sk+'"/><path d="M28 46Q50 30 72 46Q68 36 50 34Q32 36 28 46Z" fill="#222"/>';hat='<ellipse cx="50" cy="38" rx="32" ry="7" fill="#7a2a4a"/><path d="M32 38Q36 14 50 14Q64 14 68 38Z" fill="#9a3a5e"/><rect x="33" y="30" width="34" height="5" fill="#2a1020"/>'}
+ else{head='<rect x="26" y="32" width="48" height="42" rx="12" fill="'+sk+'"/><rect x="31" y="40" width="38" height="26" rx="7" fill="#1b2350"/><line x1="50" y1="32" x2="50" y2="18" stroke="#99a" stroke-width="3"/><circle cx="50" cy="16" r="4" fill="#ff5a8a"/>';hat=''}
+ const hand=t===2?'#c7d0e0':sk;
+ const armL='<g class="armL"><path d="M30 84Q19 97 22 109" stroke="'+coat+'" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="22" cy="110" r="5.5" fill="'+hand+'"/></g>';
+ const armR='<g class="armR"><path d="M70 84Q81 97 78 109" stroke="'+coat+'" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="78" cy="110" r="5.5" fill="'+hand+'"/><g transform="translate(79 103)"><line x1="0" y1="0" x2="5" y2="-9" stroke="#7a5226" stroke-width="3.6" stroke-linecap="round"/><circle cx="8" cy="-17" r="9" fill="rgba(160,230,255,.5)" stroke="#ffd23f" stroke-width="3.2"/></g></g>';
+ const body='<g class="body"><path d="M16 120Q16 78 50 74Q84 78 84 120Z" fill="'+coat+'"/><path d="M40 76L50 94L60 76Z" fill="#fff"/><path d="M50 94L46 120h8z" fill="#c44"/></g>';
+ return '<svg class="avs m-'+mood+'" viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="121" rx="34" ry="4" fill="rgba(0,0,0,.3)"/>'+body+armL+'<g class="head">'+head+eyes+'<g class="mc">'+mc+'</g><g class="mo">'+mo+'</g>'+hat+'</g>'+armR+(mood==='cheer'?'<text x="8" y="22" font-size="14">✨</text><text x="78" y="26" font-size="14">✨</text>':'')+'</svg>'}
+function face(s,i){const hc=HATC[s.hat]||'#888',k=(i==null?s.k:i)||0,st=s.hat==='white'?'#aab':'none',dl=(-(k*1.3)%4).toFixed(1);
+ return '<svg class="fs" viewBox="0 0 60 72" aria-hidden="true"><rect x="8" y="48" width="44" height="24" rx="12" fill="'+SHIRT[k%6]+'"/><g class="fh" style="animation-delay:'+dl+'s"><circle cx="30" cy="34" r="17" fill="'+SKIN[k%6]+'"/><path d="M11 25Q30 -2 49 25Z" fill="'+hc+'" stroke="'+st+'" stroke-width="1.5"/><rect x="8" y="23" width="44" height="6" rx="3" fill="'+hc+'" stroke="'+st+'" stroke-width="1.5"/><g class="bl"><circle cx="24" cy="36" r="2.4" fill="#222"/><circle cx="36" cy="36" r="2.4" fill="#222"/></g><g class="mc"><path d="M24 43Q30 48 36 43" stroke="#7a2a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><g class="mo"><ellipse cx="30" cy="44" rx="4.2" ry="3.6" fill="#7a2a2a"/></g>'+(s.gl?'<g fill="none" stroke="#222" stroke-width="2"><circle cx="24" cy="36" r="5.5"/><circle cx="36" cy="36" r="5.5"/><path d="M29.5 36h1"/></g>':'')+'</g></svg>'}
+/* typewriter with talking animation */
+let TY=null;
+function blip(){if(!S.snd||!ac)return;try{tone(320+Math.random()*140,.035,'sine',.022)}catch(e){}}
+function finishType(){if(!TY)return false;const t=TY;TY=null;clearInterval(t.tk);t.el.textContent=t.text;t.tk2.forEach(e=>e&&e.classList&&e.classList.remove('talk'));t.cb&&t.cb();return true}
+function typeInto(el,text,cb,talkEls){finishType();el.textContent='';let i=0;const tk2=(talkEls||[]).filter(Boolean);tk2.forEach(e=>e.classList.add('talk'));
+ if(!text){TY={tk:0,el,text:'',tk2,cb};finishType();return}
+ const tk=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i%3===0)blip();if(i>=text.length)finishType()},26);TY={tk,el,text,tk2,cb}}
+/* screens */
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));const e=$(id);if(e)e.scrollTop=0;$('tot').textContent=totStars();document.querySelectorAll('.rk').forEach(x=>x.textContent=rank())}
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{sfx('tap');home()});
+function home(){stopT();finishType();MT++;$('hav').innerHTML=av(S.av,'wave');$('hnm').textContent='Detective '+me();$('bsnd').textContent='Sound: '+(S.snd?'on':'off');show('home')}
+function pickScr(){$('nm').value=S.name;const b=$('a3');b.innerHTML='';AVS.forEach((a,i)=>{const x=h('button',S.av===i?'on':'','<div style="width:80px;margin:0 auto">'+av(i,'happy')+'</div>'+a.n+'<br><small style="font-weight:600;color:#cfd6ff">'+a.d+'</small>');x.onclick=()=>{sfx('tap');S.av=i;save();pickScr()};b.appendChild(x)});show('pick')}
+$('pok').onclick=()=>{S.name=($('nm').value||'').trim().slice(0,12);save();sfx('tap');home()};
+function casesScr(){stopT();finishType();MT++;let hh='',cur=-1;for(let i=0;i<NC;i++){if(!(S.stars[i]>0)&&cur<0){cur=i}}
+ for(let i=0;i<NC;i++){if(i%4===0)hh+='<div class="tier">'+TN[i/4]+'</div>';const un=i<=Math.max(cur,0)||S.stars[i]>0,st=S.stars[i]||0,c=CASES[i];hh+='<button class="cs'+(un?'':' lk')+(i===cur?' cur':'')+'" data-i="'+i+'"><span class="e">'+(un?c.e:'🔒')+'</span><span><b>'+(i+1)+'. '+(un?c.title:'Locked case')+'</b><small>'+(un?c.pl+' · '+c.S.length+' suspects':'Solve the previous case')+'</small></span><span class="st">'+(un?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</span></button>'}
+ $('cl').innerHTML=hh;$('cl').querySelectorAll('.cs').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){sfx('nope');return}sfx('tap');openCase(+b.dataset.i)});show('cases')}
+/* story */
+let C=null,SI=0,BEATS=[];
+function openCase(i){C=CASES[i];C.idx=i;C.S.forEach((s,k)=>s.k=k);SI=0;BEATS=C.beats;storyBeat(true)}
+function storyBeat(){const b=BEATS[SI],isA=b[0]==='a',bg=$('stbg');bg.style.background=C.bg;
+ let dec='';C.dec.forEach((d,i)=>{dec+='<span class="dz" style="left:'+(6+i*32)+'%;top:'+(6+(i%2)*30)+'%;transform:translateZ('+(-150+i*45)+'px);animation-delay:'+(-i*1.7)+'s">'+d+'</span>'});
+ let cul='';if(END){const s=C.S[C.cul];cul='<div class="culp">'+face(s)+'THE CULPRIT<br>'+s.n+'</div>'}
+ bg.innerHTML='<div class="wd" id="wd"><div class="wd2">'+dec+'<div class="floor"></div><div class="prop"><span>'+C.e+'</span></div><div class="pshadow"></div>'+cul+'</div></div><span class="lbl">Case '+(C.idx+1)+' · '+C.title+'</span>';
+ $('stav').innerHTML=av(S.av,END&&isA?'cheer':isA?'happy':'think');$('stt').className=isA?'av':'';$('stt').innerHTML='<span class="who">'+(isA?'DETECTIVE '+me().toUpperCase():'THE STORY')+'</span><span id="stx"></span>';
+ typeInto($('stx'),T(b[1]),null,isA?[$('stav').firstChild]:[]);
+ $('sdots').innerHTML=BEATS.map((_,k)=>'<i class="'+(k<=SI?'on':'')+'"></i>').join('');$('snx').textContent=SI<BEATS.length-1?'Next ▶':END?'See results ▶':'Meet the suspects ▶';show('story')}
+(function(){const g=$('stbg');g.addEventListener('pointermove',e=>{const w=$('wd');if(!w)return;const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform='rotateX('+(-y*12).toFixed(1)+'deg) rotateY('+(x*16).toFixed(1)+'deg)'});g.addEventListener('pointerleave',()=>{const w=$('wd');if(w)w.style.transform=''});$('stt').addEventListener('click',()=>{finishType()})})();
+$('snx').onclick=()=>{sfx('tap');if(finishType())return;if(END){if(SI<BEATS.length-1){SI++;storyBeat()}else{END=false;resultCard()}return}if(SI<BEATS.length-1){SI++;storyBeat()}else meetScr()};
+let MT=0;
+function meetScr(){$('ml').innerHTML=C.S.map((s,i)=>'<div class="sline" data-i="'+i+'"><div class="f">'+face(s)+'</div><div><b>'+s.n+'</b> <small style="display:inline">· '+s.r+'</small><div class="q"></div></div></div>').join('');show('meet');const rows=[].slice.call($('ml').children),tk=++MT;
+ const say=(i,cb)=>{const row=rows[i],q=row.querySelector('.q'),s=C.S[i];typeInto(q,'“'+s.say+'”',cb,[row])};
+ rows.forEach((r,i)=>r.onclick=()=>{MT++;sfx('tap');say(i)});
+ let i=0;(function nxt(){if(tk!==MT||i>=rows.length)return;const k=i++;say(k,()=>setTimeout(()=>{if(tk===MT)nxt()},350))})()}
+$('mgo').onclick=()=>{MT++;finishType();A();sfx('tap');startCase()};
+/* play */
+let G=null,tm=null,tt=null;
+function stopT(){if(tm){clearInterval(tm);tm=null}}
+function lay(n){const pos=[];let att=0;while(pos.length<n&&att++<800){const x=R(9,90),y=R(12,86);if(pos.every(p=>Math.hypot((p[0]-x)*3.2,(p[1]-y)*2.4)>38))pos.push([x,y])}while(pos.length<n)pos.push([R(9,90),R(12,86)]);return pos}
+function bubble(t,mood){if(!G)return;$('avw').innerHTML=av(S.av,mood||'think');typeInto($('avb'),T(t),null,[$('avw').firstChild])}
+function startCase(){const c=C;G={c,left:60,found:new Set(),over:false,sel:-1,x:new Set(),wrong:0,hints:0,speed:true,need:c.C.filter(k=>!k.conf).length,hot:[]};
+ $('ctitle').innerHTML='Case '+(c.idx+1)+'<small>'+c.pl+' · '+c.title+'</small>';const sc=$('scene');sc.innerHTML='<div id="toast"></div>';sc.style.background=c.bg;
+ c.dec.forEach((d,i)=>{const e=h('div','dec',d);e.style.left=(6+i*32)+'%';e.style.top=(4+(i%2)*44)+'%';sc.appendChild(e)});
+ const items=c.C.map((k,i)=>({k:'c',i,e:k.e,lab:k.lab})).concat(c.F.map((f,i)=>({k:'f',i,e:f.e,lab:f.lab})));const pos=lay(items.length);
+ items.sort(()=>Math.random()-.5).forEach((o,j)=>{const b=h('button','ob',o.e);b.style.left=pos[j][0]+'%';b.style.top=pos[j][1]+'%';b.style.animationDelay=(-Math.random()*3).toFixed(1)+'s';b.setAttribute('aria-label',o.lab);o.el=b;b.onclick=()=>tap(o);sc.appendChild(b);G.hot.push(o);refresh(o)});
+ const su=$('sus');su.innerHTML='';c.S.forEach((s,i)=>{const b=h('button','sc',face(s)+'<span class="it">'+s.item+'</span>'+s.n);b.onclick=()=>selS(i);b.setAttribute('aria-label','Suspect '+s.n);s.el=b;su.appendChild(b)});
+ $('prof').innerHTML='Tap a suspect to read their profile.';$('bx').disabled=$('bacc').disabled=true;$('bx').textContent='Cross out';noteUp();$('cf').classList.remove('on');
+ $('tim').className='';$('tim').textContent='60';show('play');bubble('Look around the scene. Tap objects to search for clues!','think');
+ stopT();tm=setInterval(()=>{if(!G||G.over)return;G.left-=.1;if(G.left>0){$('tim').textContent=Math.ceil(G.left);$('tim').classList.toggle('lo',G.left<=10)}else if(G.speed){G.speed=false;$('tim').className='dn';$('tim').textContent='Speed bonus over'}},100)}
+function toast(t){const e=$('toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1900)}
+function locked(o){if(o.k!=='c')return false;const k=G.c.C[o.i];return k.req!=null&&!G.found.has(k.req)}
+function refresh(o){if(!o.el||o.done)return;o.el.className='ob'+(o.k==='c'?' cq':'')+(locked(o)?' lk':'')}
+function noteUp(){const c=G.c,fd=c.C.map((k,i)=>[k,i]).filter(x=>G.found.has(x[1]));let hh='<b>NOTEBOOK · clues '+fd.length+'/'+c.C.length+'</b>';fd.forEach(x=>hh+='<div>🔎 '+x[0].t+'</div>');if(!fd.length)hh+='<div class="em">No clues yet. Search the scene.</div>';$('nb').innerHTML=hh;$('nb').scrollTop=1e5}
+function tap(o){if(!G||G.over)return;const c=G.c;if(o.done)return;
+ if(o.k==='c'){const k=c.C[o.i];if(locked(o)){sfx('nope');toast('Locked 🔒 Find another clue first!');bubble('That one is locked for now. Another clue will open it.','think');return}
+  o.done=true;G.found.add(o.i);o.el.className='ob cf';sfx('found');toast('Clue found! '+k.t);fxBurst(['🔎','✨'],6);noteUp();
+  const un=c.C.filter((q,j)=>q.req===o.i&&!G.found.has(j));if(un.length){setTimeout(()=>{sfx('unl');bubble('New lead unlocked! Check the scene again.','cheer');G.hot.forEach(refresh)},500)}else bubble(P(['Interesting! Write it in the notebook.','Aha! That narrows it down.','Good find! Think about who fits.']),'cheer');
+  if(G.found.size>=G.need)setTimeout(()=>{if(!G.over)toast('You have enough clues. Cross out suspects, then accuse!')},900);}
+ else{o.done=true;o.el.className='ob fd';sfx('nope');const f=c.F[o.i];toast(f.t);bubble(P(['Hmm, not a real clue.','Just a detail. Keep searching!','Careful, it could be a red herring.']),'think')}
+ updAcc()}
+function need(){return G.found.size>=G.need}
+function updAcc(){}
+function profile(i){const s=G.c.S[i];$('prof').innerHTML='<b>'+s.n+'</b> · '+s.r+'<br>Hat: <i>'+s.hat+'</i> · Glasses: <i>'+(s.gl?'yes':'no')+'</i> · Carries: '+s.item+(s.sh?' · Boots: <i>'+s.sh+'</i>':'')+'<br><span id="psq"></span>';s.el.classList.remove('pop');void s.el.offsetWidth;s.el.classList.add('pop');typeInto($('psq'),'“'+s.say+'”',null,[s.el])}
+function selS(i){if(!G||G.over)return;sfx('tap');G.sel=i;G.c.S.forEach((s,k)=>s.el.classList.toggle('sel',k===i));$('bx').disabled=$('bacc').disabled=false;$('bx').textContent=G.x.has(i)?'Un-cross':'Cross out';profile(i)}
+$('bx').onclick=()=>{if(!G||G.over||G.sel<0)return;const i=G.sel;if(G.x.has(i))G.x.delete(i);else G.x.add(i);G.c.S[i].el.classList.toggle('x',G.x.has(i));$('bx').textContent=G.x.has(i)?'Un-cross':'Cross out';sfx('tap')};
+function cands(){const c=G.c;let cd=c.S.map((_,i)=>i);c.C.forEach((k,j)=>{if(!G.found.has(j))return;cd=cd.filter(i=>{const m=c.S[i][k.a]===k.v;return k.neg?!m:m})});return cd}
+$('bhint').onclick=()=>{if(!G||G.over)return;sfx('tap');G.hints++;const c=G.c;let j=c.C.findIndex((k,i)=>!G.found.has(i)&&!k.conf&&(k.req==null||G.found.has(k.req)));
+ if(j>=0){const o=G.hot.find(x=>x.k==='c'&&x.i===j);bubble('Hint: try searching the '+c.C[j].lab.toLowerCase()+' '+c.C[j].e+'.','think');if(o&&o.el){o.el.classList.add('hint');setTimeout(()=>o.el.classList.remove('hint'),2400)}}
+ else{const cd=cands();const out=c.S.map((_,i)=>i).filter(i=>!cd.includes(i)&&!G.x.has(i));if(out.length){bubble('Hint: '+c.S[out[0]].n+' does not fit the clues. Cross them out!','think')}else bubble('Hint: compare each suspect with the clues in your notebook.','think')}}
+$('bacc').onclick=()=>{if(!G||G.over||G.sel<0)return;if(!need()){sfx('nope');toast('Find more clues before you accuse! ('+G.found.size+'/'+G.need+')');bubble('Not yet! I need '+(G.need-G.found.size)+' more key clue'+(G.need-G.found.size>1?'s':'')+' first.','think');return}
+ const s=G.c.S[G.sel];$('cfp').innerHTML='<div class="cf1">'+face(s)+'</div><h2>Accuse '+s.n+'?</h2><p>Be sure. Check your notebook!</p><div class="row"><button class="btn b3" id="cn">Not yet</button><button class="btn b4" id="cy">Accuse!</button></div>';$('cf').classList.add('on');$('cn').onclick=()=>{$('cf').classList.remove('on')};$('cy').onclick=()=>{$('cf').classList.remove('on');accuse(G.sel)}};
+function accuse(i){if(!G||G.over)return;if(i===G.c.cul)return end();G.wrong++;sfx('wrong');const s=G.c.S[i];s.el.classList.add('x');G.x.add(i);bubble(s.n+' does not match every clue. Read the notebook again!','oops');toast(s.n+' is not the culprit!')}
+$('pq').onclick=()=>{sfx('tap');stopT();if(G)G.over=true;casesScr()};
+let END=false,RES=null;
+function end(){G.over=true;stopT();const c=G.c,left=Math.max(0,G.left);let st=3;if(G.wrong>0)st--;if(G.hints>0)st--;if(G.wrong>=2)st=1;st=Math.max(1,st);const fast=left>0;
+ if(st>(S.stars[c.idx]||0))S.stars[c.idx]=st;if(G.hints===0)S.st.nohint++;if(st===3)S.st.three++;
+ const nb=[],give=x=>{if(!S.bd[x]){S.bd[x]=1;nb.push(BDG.find(b=>b[0]===x))}};give('first');if(fast)give('speed');const done=(a,b)=>{for(let i=a;i<b;i++)if(!(S.stars[i]>0))return false;return true};if(done(0,4))give('t1');if(done(4,8))give('t2');if(done(8,12))give('t3');if(S.st.three>=3)give('clean');if(S.st.nohint>=5)give('nohint');if(totStars()>=25)give('stars');save();
+ RES={c,st,left,fast,nb,wrong:G.wrong,hints:G.hints};sfx('win');fxBurst(['⭐','🎉','🔍'],16);
+ BEATS=c.end;SI=0;END=true;storyBeat()}
+function resultCard(){const r=RES,c=r.c;let hh='<div style="width:120px;margin:0 auto">'+av(S.av,'cheer')+'</div><h2 style="font-size:28px;color:#ffd23f">Case closed!</h2><div class="stars">'+'★'.repeat(r.st)+'<span class="o">'+'★'.repeat(3-r.st)+'</span></div><p style="font-size:13px">'+(r.wrong?r.wrong+' wrong accusation'+(r.wrong>1?'s':'')+'. ':'')+(r.hints?r.hints+' hint'+(r.hints>1?'s':'')+' used. ':'')+(!r.wrong&&!r.hints?'No mistakes, no hints! ':'')+(r.fast?'⚡ Speed bonus: solved with '+Math.round(r.left)+'s left!':'')+'</p>';
+ r.nb.forEach(b=>hh+='<div class="nb2">'+b[1]+' New badge: <b>'+b[2]+'</b></div>');hh+='<div class="cl"><b>How it was solved</b><br>'+c.sol+'</div>';
+ const nx=c.idx<NC-1;if(nx)hh+='<button class="btn b2" id="rn" style="width:100%;margin:4px 0">Next case</button>';hh+='<div class="row" style="margin-top:4px"><button class="btn b3" id="rr">Replay</button><button class="btn b3" id="rm">Case files</button></div>';
+ $('rp').innerHTML=hh;show('result');if($('rn'))$('rn').onclick=()=>{sfx('tap');openCase(c.idx+1)};$('rr').onclick=()=>{sfx('tap');openCase(c.idx)};$('rm').onclick=()=>{sfx('tap');casesScr()}}
+$('bplay').onclick=()=>{A();sfx('tap');casesScr()};$('bav').onclick=()=>{sfx('tap');pickScr()};
+$('bbad').onclick=()=>{sfx('tap');$('bl').innerHTML=BDG.map(b=>'<div class="bd'+(S.bd[b[0]]?'':' l')+'"><div class="ic">'+b[1]+'</div><b>'+b[2]+'</b>'+b[3]+'</div>').join('');show('badges')};
+$('bsnd').onclick=()=>{S.snd=S.snd?0:1;save();$('bsnd').textContent='Sound: '+(S.snd?'on':'off');if(S.snd){A();sfx('tap')}};
+$('bprog').onclick=()=>{sfx('tap');$('pg').innerHTML='<h2>Progress</h2><div style="width:100px;margin:0 auto">'+av(S.av,'happy')+'</div><div class="stat"><div><b>'+rank()+'</b>rank</div><div><b>'+totStars()+'</b>stars</div><div><b>'+solved()+'/'+NC+'</b>cases solved</div><div><b>'+Object.keys(S.bd).length+'/'+BDG.length+'</b>badges</div></div><p>Skills practised: reading carefully, spotting details and logical thinking.</p><p style="font-size:13px">Progress is saved only on this device. No account or personal data is collected.</p><button class="btn b3" id="rst" style="width:100%">Reset progress</button>';let arm=0;$('rst').onclick=()=>{if(!arm){arm=1;$('rst').textContent='Tap again to erase everything';return}try{localStorage.removeItem('dt2')}catch(e){}location.reload()};show('prog')};
+window.DT={S,CASES,openCase,startCase,accuse,st:()=>G,tap,selS,end:()=>RES,home,nextBeat:()=>$('snx').click()};
+setTimeout(home,0);
+</script>
+<script>window.GZM_STYLE='mystery';window.GZM_HOST='app';window.GZM_CSS='left:80px;top:10px;right:auto;bottom:auto;transform:none;width:34px;height:34px;';</script><script>/*GZM*/(function(){
+var NAME=window.GZM_STYLE||'adventure';
+var ST={
+adventure:{bpm:104,root:60,sc:[0,2,4,7,9],prog:[0,3,4,2,0,3,4,0],mel:{w:'triangle',o:1,d:.62,e:'pluck'},pad:{w:'sine',g:.5},bass:'root',dr:{hat:1,kick:0},seed:11},
+magic:{bpm:86,root:67,sc:[0,2,4,6,7,9,11],prog:[0,4,5,3,0,4,1,0],mel:{w:'sine',o:1,d:.55,e:'bell'},pad:{w:'triangle',g:.4},bass:'root',dr:{hat:0,kick:0},seed:23},
+kids:{bpm:112,root:60,sc:[0,2,4,5,7,9,11],prog:[0,4,5,3,0,4,3,4],mel:{w:'triangle',o:1,d:.6,e:'pluck'},pad:null,bass:'oct',dr:{hat:1,kick:1,soft:1},seed:5},
+calm:{bpm:70,root:57,sc:[0,2,3,5,7,8,10],prog:[0,5,3,4,0,5,6,4],mel:{w:'sine',o:1,d:.35,e:'bell'},pad:{w:'sine',g:.55},bass:'root',dr:{hat:0,kick:0},seed:31},
+lofi:{bpm:76,root:60,sc:[0,2,4,7,9],prog:[0,2,3,1,0,2,3,4],mel:{w:'triangle',o:1,d:.4,e:'pluck'},pad:{w:'triangle',g:.45},bass:'root',dr:{hat:1,kick:1,soft:1},seed:41},
+bounce:{bpm:122,root:62,sc:[0,2,4,7,9],prog:[0,0,3,3,4,4,0,4],mel:{w:'square',o:1,d:.7,e:'blip'},pad:null,bass:'walk',dr:{hat:1,kick:1,soft:1},seed:7},
+synth:{bpm:126,root:57,sc:[0,2,3,5,7,8,10],prog:[0,5,3,6,0,5,4,4],mel:{w:'sawtooth',o:1,d:.55,e:'arp'},pad:{w:'sawtooth',g:.25},bass:'oct',dr:{hat:1,kick:1},seed:13},
+march:{bpm:110,root:55,sc:[0,2,3,5,7,8,10],prog:[0,0,5,5,3,3,4,4],mel:{w:'square',o:0,d:.45,e:'blip'},pad:{w:'triangle',g:.35},bass:'oct',dr:{hat:1,kick:1},seed:17},
+desi:{bpm:98,root:62,sc:[0,1,4,5,7,8,11],prog:[0,0,3,3,0,4,3,0],mel:{w:'triangle',o:1,d:.6,e:'pluck'},pad:{w:'sine',g:.4},bass:'root',dr:{hat:1,kick:1,soft:1},seed:19},
+silly:{bpm:126,root:55,sc:[0,2,4,5,7,9,11],prog:[0,3,0,4,0,3,4,0],mel:{w:'square',o:0,d:.75,e:'blip'},pad:null,bass:'walk',dr:{hat:1,kick:1,soft:1},seed:29},
+snake:{bpm:92,root:57,sc:[0,1,4,5,7,8,11],prog:[0,0,0,3,0,0,4,0],mel:{w:'sine',o:1,d:.7,e:'vib'},pad:{w:'triangle',g:.4},bass:'root',dr:{hat:0,kick:1,soft:1},seed:37},
+race:{bpm:138,root:57,sc:[0,2,3,5,7,8,10],prog:[0,0,5,5,3,3,4,4],mel:{w:'sawtooth',o:1,d:.8,e:'arp'},pad:null,bass:'oct',dr:{hat:1,kick:1},seed:3},
+festive:{bpm:108,root:64,sc:[0,2,4,7,9],prog:[0,3,4,0,0,3,4,0],mel:{w:'triangle',o:1,d:.66,e:'pluck'},pad:{w:'sine',g:.4},bass:'oct',dr:{hat:1,kick:1,soft:1},seed:53},
+gentle:{bpm:96,root:65,sc:[0,2,4,5,7,9,11],prog:[0,3,4,0,5,3,4,0],mel:{w:'sine',o:1,d:.5,e:'bell'},pad:{w:'triangle',g:.35},bass:'root',dr:{hat:0,kick:0},seed:61},
+space:{bpm:100,root:57,sc:[0,3,5,7,10],prog:[0,0,3,2,0,0,4,2],mel:{w:'sine',o:1,d:.5,e:'bell'},pad:{w:'sawtooth',g:.3},bass:'root',dr:{hat:1,kick:1,soft:1},seed:71},
+jazz:{bpm:92,root:60,sc:[0,2,4,5,7,9,11],prog:[1,4,0,0,1,4,0,3],mel:{w:'triangle',o:1,d:.4,e:'bell'},pad:{w:'triangle',g:.5},bass:'walk',dr:{hat:1,kick:0,soft:1,sw:1},seed:43},
+lab:{bpm:118,root:62,sc:[0,2,4,7,9],prog:[0,3,4,3,0,5,4,0],mel:{w:'triangle',o:1,d:.7,e:'pluck'},pad:{w:'sine',g:.3},bass:'oct',dr:{hat:1,kick:1,soft:1},seed:83},
+mystery:{bpm:78,root:57,sc:[0,2,3,5,7,8,10],prog:[0,0,5,5,3,3,4,0],mel:{w:'sine',o:1,d:.35,e:'bell'},pad:{w:'triangle',g:.45},bass:'root',dr:{hat:0,kick:1,soft:1},seed:89},
+ocean:{bpm:72,root:62,sc:[0,2,4,6,7,9,11],prog:[0,4,3,0,5,4,1,0],mel:{w:'sine',o:1,d:.45,e:'bell'},pad:{w:'sine',g:.55},bass:'root',dr:{hat:0,kick:0},seed:97}
+};
+var S=ST[NAME]||ST.adventure,KEY='gzm_on',on=true;
+try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rnd=rng(S.seed),sc=S.sc,n=sc.length;
+function deg(d){var o=Math.floor(d/n);return sc[((d%n)+n)%n]+12*o}
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+/* build 8-bar pattern: 16 eighth-steps per bar -> we use 8 steps/bar */
+var MEL=[],prev=2+n;
+for(var b=0;b<8;b++){var ch=S.prog[b],ct=[ch,ch+2,ch+4];
+ for(var s=0;s<8;s++){var strong=(s%4===0),p=strong?.9:S.mel.d*.7,v=null;
+  if(rnd()<p){if(strong||rnd()<.45){var base=ct[Math.floor(rnd()*3)]+n;v=base}else{var st=[-2,-1,1,2][Math.floor(rnd()*4)];v=prev+st}
+   if(v<n-1)v+=n;if(v>2*n+3)v-=n;prev=v}
+  MEL.push(v)}}
+/* end-of-phrase: resolve to root */
+MEL[MEL.length-2]=S.prog[7]+n;
+var ac=null,mg=null,tm=null,step=0,nt=0,nb=null,started=false;
+function init(){if(ac)return true;try{ac=new(window.AudioContext||window.webkitAudioContext)();var c=ac.createDynamicsCompressor();mg=ac.createGain();mg.gain.value=on?1:0;mg.connect(c);c.connect(ac.destination);
+ var len=ac.sampleRate*0.5,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;nb=b;return true}catch(e){ac=null;return false}}
+function env(g,t,a,d,v){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function osc(f,t,dur,w,v,a,fl){var o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f;env(g,t,a||.01,dur,v);var out=g;if(fl){var q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=fl;o.connect(q);q.connect(g)}else o.connect(g);g.connect(mg);o.start(t);o.stop(t+dur+(a||.01)+.05);return o}
+function noise(t,dur,v,hp){var s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=nb;f.type='highpass';f.frequency.value=hp;env(g,t,.002,dur,v);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+dur+.05)}
+function note(m,t,E,mel){var f=hz(m),e=S.mel.e,w=S.mel.w;
+ if(e==='bell'){osc(f,t,E*3,w,.05,.004);osc(f*2.005,t,E*1.5,'sine',.014,.004)}
+ else if(e==='pluck'){osc(f,t,E*1.6,w,.05,.006,2600)}
+ else if(e==='blip'){osc(f,t,E*.9,w,.026,.004,2200)}
+ else if(e==='arp'){osc(f,t,E*.7,w,.024,.003,1800)}
+ else if(e==='vib'){var o=osc(f,t,E*2.4,w,.05,.03);var l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.5;lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+E*2.5)}}
+function sched(){var E=60/S.bpm/2;
+ while(nt<(window.GZM_T!=null?window.GZM_T:ac.currentTime)+.35){var st=step%64,bar=Math.floor(st/8),s=st%8,t=nt+(S.dr.sw&&s%2?E*.28:0),ch=S.prog[bar];
+  var m=MEL[st];if(m!=null)note(S.root+deg(m)+(S.mel.o?0:-12),t,E,1);
+  if(S.mel.e==='arp'&&m==null&&s%2===0)note(S.root+deg(ch+n*(1+(s/2)%3|0)+((s/2)%3)*2),t,E,1);
+  if(s===0&&S.pad){var g=S.pad.g*.03;[0,2,4].forEach(function(k){var f=hz(S.root-12+deg(ch+k));var o=osc(f,t,E*7,S.pad.w,g,E*2,900)})}
+  if(S.bass!=='off'){var bm=S.root-24+deg(ch);
+   if(S.bass==='root'&&s%4===0)osc(hz(bm),t,E*3,'sine',.07,.01,500);
+   else if(S.bass==='oct'&&s%2===0)osc(hz(bm+(s%4===2?12:0)),t,E*1.4,'triangle',.06,.008,600);
+   else if(S.bass==='walk'&&s%2===0)osc(hz(bm+[0,4,7,5][(s/2)|0]*(S.sc.length>5?1:0)+0),t,E*1.6,'triangle',.06,.008,600)}
+  if(S.dr.kick&&s%4===0)(function(){var o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g,t,.004,.16,S.dr.soft?.07:.11);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.25)})();
+  if(S.dr.hat&&s%2===1)noise(t,.04,S.dr.soft?.012:.02,7000);
+  step++;nt+=E}}
+function go(){if(!init())return;if(ac.state==='suspended')ac.resume();if(tm)return;nt=ac.currentTime+.08;tm=setInterval(function(){if(document.hidden||!on){return}try{sched()}catch(e){}},90)}
+function stop(){if(tm){clearInterval(tm);tm=null}}
+var btn;function ui(){btn=document.createElement('button');btn.setAttribute('aria-label','Toggle background music');var hostEl=window.GZM_HOST&&document.getElementById(window.GZM_HOST);btn.style.cssText='position:'+(hostEl?'absolute':'fixed')+';top:6px;left:50%;transform:translateX(-50%);z-index:99999;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(10,20,50,.55);color:#fff;font-size:15px;line-height:1;padding:0;cursor:pointer;opacity:.6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;'+(window.GZM_CSS||'');
+ function r(){btn.textContent=on?'♫':'✕';btn.style.opacity=on?'.6':'.4'}r();
+ btn.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(x){}r();if(on){started=true;go();if(mg)mg.gain.value=1;if(ac){nt=ac.currentTime+.08}}else if(mg)mg.gain.value=0};
+ btn.addEventListener('pointerdown',function(e){e.stopPropagation()});
+ (hostEl||document.body).appendChild(btn)}
+function first(){if(started)return;started=true;if(on)go()}
+['pointerdown','touchend','keydown','click'].forEach(function(ev){window.addEventListener(ev,first,{passive:true})});
+document.addEventListener('visibilitychange',function(){if(ac){if(document.hidden)ac.suspend();else if(on&&started)ac.resume()}});
+if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
+window.GZM={sched:function(T){window.GZM_T=T;if(init())sched()},style:NAME,steps:function(){return step},ctx:function(){return ac},on:function(){return on}};
+})();
+/*GZM_END*/
+</script></body>
+</html>
